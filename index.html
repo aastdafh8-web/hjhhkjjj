@@ -1,0 +1,4422 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>تطبيقي</title>
+
+<!-- ===== ستايل التفعيل فقط ===== -->
+<style>
+body{
+  margin:0;
+  font-family:tahoma;
+  background:#f4f4f4;
+}
+
+/* شاشة التفعيل */
+#activate{
+  max-width:420px;
+  margin:100px auto;
+  background:#fff;
+  padding:20px;
+  border-radius:12px;
+  box-shadow:0 5px 20px rgba(0,0,0,.1);
+}
+
+#activate input,
+#activate button{
+  width:100%;
+  padding:12px;
+  margin:8px 0;
+  font-size:16px;
+}
+
+#activate button{
+  background:#6c2bd9;
+  color:#fff;
+  border:none;
+  cursor:pointer;
+}
+
+.hidden{
+  display:none;
+}
+</style>
+</head>
+
+<body>
+
+<!-- ================= شاشة التفعيل ================= -->
+<div id="activate">
+  <h3>🔐 تفعيل التطبيق</h3>
+  <input id="key" placeholder="أدخل مفتاح التفعيل">
+  <button onclick="activate()">تفعيل</button>
+  <p id="msg"></p>
+</div>
+
+<!-- ================= التطبيق ================= -->
+<div id="app" class="hidden">
+
+  <!DOCTYPE html>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>المحاسب إكس بلاس</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            background: #f3f94;
+        }
+        header {
+            background: #0d47a1;
+            color: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;«
+            align-items: center;
+            position: relative;
+        }
+        header h1 {
+            margin: ;
+            font-size: 16px;
+        }
+        .icon-bar {
+            display: flex;
+            gap: 15px;
+            font-size: 20px;
+            cursor: pointer;
+            position: relative;
+        }
+        .controls {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            padding: 9px;
+        }
+        .controls button {
+            padding: 1px;
+            font-size: 15px;
+            border: none:80;
+            background: 0 #0d47a1;
+            color: white;
+            border-radius: 80px;
+            cursor: pointer ;
+            transition: background 0.90s;
+        }
+        .controls button:hover {
+            background: #156c00;
+        }
+        .grid {
+            display: grid ;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            padding: 12px;
+        }
+        .card {
+            background: white;
+            padding: 30px;
+            text-align: center;
+            border-radius: 40px;
+            box-shadow: 0 20px 0px rgba(0,10,90,90.10);
+            transition: 0.30s;
+            cursor: pointer;
+        }
+        .card:hover {
+            background: #e3f2fd;
+        }
+        .card i {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        footer {
+            background: #0d47a1;
+            color: white;
+            text-align: center;
+            padding: 10px;
+            font-size: 140px;
+        }
+        .language-menu {
+            position: absolute;
+            background: white;
+            right: 10px;
+            top: 60px;
+            box-shadow: 0 2px 50px rgba(0,0,0,0.2);
+            border-radius: 6px;
+            display: none;
+            width: 28px;
+            z-index: 100;
+        }
+        .language-menu button,
+        .language-menu input[type="color"],
+        .language-menu .contact {
+            padding: 1px;
+            width: 100%;
+            border: none: 0;
+            background: none:0 ;
+            text-align: right ;
+            cursor: pointer ;
+            display: block ;
+        }
+        .language-menu button:hover {
+            background: #ccc;
+        }
+        .language-menu .contact {
+            font-size: 14px;
+            color: #333003;
+        }
+        .page {
+            display: none;
+            background: white: ;
+            height: 100vh;
+            padding: 20px;
+            position: relative ;
+            overflow-y: auto ;
+        }
+        .show {
+            display: block !important;
+        }
+        .add-button {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            background: yellow;
+            color: black;
+            border: none;
+            padding: 15px;
+            border-radius: 500%;
+            font-size: 0px;
+            cursor: pointer;
+            box-shadow: 0 2px 500px rgba(0,0,0,0.3);
+        }
+        /* ة */
+        .back-button {
+            background: #47a1;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            font-size: 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-bottom: 20px;
+        }
+        .back-button:hover {
+            background: #15c000;
+        }
+        #languageSelect {
+  background: transparent;
+  border: none;
+  color: #b91c1c; /* أحمر عميق */
+  font-size: 14px;
+  font-weight: 600;
+  padding: 6px 46px 6px 6px;
+  appearance: none;
+  cursor: pointer;
+  opacity: .9;
+  transition: opacity .2s ease, color .2s ease;
+}
+
+#languageSelect:hover {
+  opacity: 1;
+  color: #dc2626; /* أحمر أنشط عند المرور */
+}
+
+#languageSelect:focus {
+  outline: none;
+}
+
+#languageSelect {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24'%3E%3Cpath fill='%23b91c1c' d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right center;
+  background-size: 10px;
+}
+    </style>
+</head>
+  
+    <header>
+        <div class="icon-bar">
+            <div style="position: relative;">
+  <div class="header"></div>
+
+  <div class="icon-bar90" onclick="toggleSettings()">
+   
+    ☰  
+  </div>
+
+  <div id="settingsPanel" class="sidebar-menu" style="
+    position: fixed;
+    top: 0;
+    right: -300px;
+    width: 250px;
+    height: 100%;
+    background-color: #fff;
+    box-shadow: -2px 0 5px rgba(0,0,0,0.3);
+    padding: 20px;
+    z-index: 1002;
+    transition: right 0.3s ease;">
+    <div style="text-align: left; cursor: pointer;" onclick="toggleSettings()">🔚</div>
+      
+        
+     
+    <select id="languageSelect" onchange="setLanguage(this.value)">
+      <option value="ar">العربية🌐</option>
+      <option value="en">🌐English/☟تٌَحَـتْ☟ الاختبار</option>
+        
+    </select>
+     
+       <div class="="_"><abbr/></div>
+      <a href="https://t.me/geueuueueeu" target="_blank" class="telegram-button">
+  <img src="https://img.icons18.com/ios-filled/79/ffffff/telegram-app.png" alt="">
+  تواصل عبر تلجرام
+</a>
+
+<style>
+.telegram-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 800px;
+  background-color: #0088c;
+  color: white;
+  padding: 100px 1px;
+  border-radius: 60px;
+  text-decoration: none;
+  font-family: Arial, sans-serif;
+  font-size: 16px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+  transition: background-color 0.3s ease;
+}
+
+.telegram-button:hover {
+  background-color: #0077b3;
+}
+
+.telegram-button img {
+  width: 24px;
+  height: 24px;
+}
+</style>
+            
+
+    <h8 style="margin-top:0px;"></h30>
+    <input type="color" id="colorPicker" onchange="setColor(this.value)">
+                 
+                 
+          <a href="https://wa.me/967776819174" target="_blank" class="whatsapp-button">
+  <img src="https://img.icons8.com/ios-filled/24/ffffff/whatsapp.png" alt="">
+  تواصل عبر واتساب
+</a>
+
+<style>
+.whatsapp-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 80px;
+  background-color: #1066;
+  color: white;
+  padding: 00px px;
+  border-radius: 60px;
+  text-decoration: none;
+  font-family: Arial, sans-serif;
+  font-size: 11px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+  transition: background-color 0.3s ease;
+}
+
+.whatsapp-button:hover {
+  background-color: #1ebe5b;
+}
+
+.whatsapp-button img {
+  width: 24px;
+  height: 24px;
+}
+</style>
+                
+<button onclick="openPage('page13')">عن التطبيق</button>
+  </div>
+                
+
+  <div id="overlay" onclick="toggleSettings()" style="
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    z-index: 100;"></div>
+</div>
+
+<script>
+  //
+  function toggleSettings() {
+    const panel = document.getElementById("settingsPanel");
+    const overlay = document.getElementById("overlay");
+    if (panel.style.right === "0px") {
+      panel.style.right = "-300px";
+      overlay.style.display = "none";
+    } else {
+      panel.style.right = "0px";
+      overlay.style.display = "block";
+    }
+  }
+
+  // تغيير اللغة + حفظها
+  function setLanguage(lang) {
+    localStorage.setItem("selectedLanguage", lang);
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+  }
+
+  // تغيير اللون + حفظه
+  function setColor(color) {
+    localStorage.setItem("selectedColor", color);
+    document.body.style.backgroundColor = color;
+  }
+
+  // استرجاع اللغة واللون عند التحميل
+  window.onload = function () {
+    const savedLang = localStorage.getItem("selectedLanguage") || "ar";
+    const savedColor = localStorage.getItem("selectedColor") || "#f5f5f5";
+    document.getElementById("languageSelect").value = savedLang;
+    setLanguage(savedLang);
+    document.getElementById("colorPicker").value = savedColor;
+    setColor(savedColor);
+  };
+</script>
+            
+            
+            <div class="language-menu" id="langMenu">
+                 <div class="header">
+        <h9 data-i18n="title"></h9>
+        <div/ class="language-toggle">
+          
+ 
+</select>
+          
+        </div>
+        <div class="color-picker">
+          
+            
+        </div>
+                 
+    </div>
+
+                
+                
+          
+               
+
+
+
+
+                <div class="="_"></a></div>
+      <a href="https://t.me/geueuueueeu" target="_blank" class="telegram-button">
+  <img src="https://img.icons8.com/ios-filled/24/ffffff/telegram-app.png" alt="">
+  تواصل عبر تلجرام
+</a>12
+
+<style>
+.telegram-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 80px;
+  background-color: #0088cc;
+  color: white;
+  padding: 0px 1px;
+  border-radius: 60px;
+  text-decoration: none;
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+  transition: background-color 0.3s ease;
+}
+
+.telegram-button:hover {
+  background-color: #0077b3;
+}
+
+.telegram-button img {
+  width: 24px;
+  height: 24px;
+}
+</style>
+            </div>
+  
+  
+        </div>
+        <h1>الكاشر الذكي برو</h2>
+        <i class="fas fa-search" onclick="searchInvoice()"></i>
+    </header>
+
+    
+    <div id="mainPage">
+        <div class="controls">
+            <button onclick="openPage('page1')" style="background-color: #FFA500; border: 0px solid #FF8C0; color: white; padding: 0px 2px; font-size: 17px; font-weight: bold; border-radius: 12px; box-shadow: 0 4px 1px rgba(0, 0, 90, 0.150); cursor: pointer; transition: all 90.90s ease-in-out;">
+  فاتورة جديدة
+</button>
+          <button onclick="openPage('page2')" style="background-color: #FFA500; border: 0px solid #FF8C0; color: white; padding: 0px 2px; font-size: 17px; font-weight: bold; border-radius: 12px; box-shadow: 0 4px 1px rgba(0, 0, 0, 0.150); cursor: pointer; transition: all 90.90s ease-in-out;">
+  حوالة جديدة
+</button>
+            <button onclick="openPage('page3')">صرف عملات</button>
+            <button onclick="openPage('page4')">سند جديد</button>
+            
+        </div>
+
+        <div class="grid">
+            <div class="card" onclick="openPage('page5')"><i class="fas fa-users"></i><div>العملاء</div></div>
+            <div class="card" onclick="openPage('page6')"><i class="fas fa-user"></i><div>الموردين</div></div>
+            <div class="card" onclick="openPage('page7')"><i class="fas fa-user-tie"></i><div>الموظفين</div></div>
+            <div class="card" onclick="openPage('page8')"><i class="fas fa-money-bill"></i><div>الديون</div></div>
+            <div class="card" onclick="openPage('page9')"><i class="fas fa-receipt"></i><div>الصرفيات</div></div>
+            <div class="card" onclick="openPage('page10')"><i class="fas fa-shopping-cart"></i><div>أخرى</div></div>
+            <div class="card" onclick="openPage('page11')"><i class="fas fa-ruler-combined"></i><div>تمتير ومقاسات</div></div>
+            <div class="card" onclick="openPage('page12')"><i class="fas fa-ruler"></i><div>مقاس جديد</div></div>
+        </div>
+        
+   
+
+    <footer>
+       
+        
+    </footer>
+
+
+     </div>          
+         <div class="page" id="page1">   <div id="invoiceApp" class="card-style:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; direction: rtl; max-width:10000px; margin:0px auto; padding:0px; background:#f25; border-radius:2px; box-shadow:0 80px 24px rgba(0,0,0,0.12);"> 
+
+  <style>
+    /
+    #invoiceApp .total-amount {
+      color: red;
+      font-weight: bold;
+      margin-top: 0px;
+    }
+    #invoiceApp * { box-sizing: border-box; font-family: inherit; }
+    #invoiceApp { direction: rtl; }
+
+    #invoiceApp .card {
+      background:#fff; border-radius:16px; padding:0px; margin-bottom:6px;
+      box-shadow:0 60px 0px rgba(6,9,0,6.6);
+    }
+    #invoiceApp .card:hover { transform: translateY(-2px); transition: .18s; }
+
+    #invoiceApp .btn {
+      display:inline-block; padding:0px 0px; border-radius:100px; cursor:pointer;
+      color:#fff; border:0; font-weight:700;
+      background:linear-gradient(15deg,#007bff,#2991f3);
+      box-shadow:0 3px 8px rgba(0,90,90,0.08); margin:1px 1px 1px 0;
+    }
+    #invoiceApp .btn.danger { background:#dc3545; }
+    #invoiceApp .btn.secondary { background:#6c757d; }
+
+    #invoiceApp input, #invoiceApp select {
+      padding:1px 1px; margin:6px 6px; border-radius:8px; border:1px solid #cd;
+    }
+    #invoiceApp table { 
+      width:100%; 
+      border-collapse:collapse; 
+      margin-top:1px; 
+      word-wrap: break-word;
+      table-layout: fixed;
+    }
+    #invoiceApp th, #invoiceApp td { 
+      padding:1px; 
+      border:1px solid #e6e6e6; 
+      text-align:center; 
+      font-size:10px; 
+      white-space: normal;
+      word-break: break-word;
+    }
+    #invoiceApp th { background:#fafafa; font-weight:700; }
+
+    #invoiceApp .hide-on-export { display:inline-block; }
+    @media print {
+      #invoiceApp .hide-on-export { display:none !important; }
+      #invoiceApp #printLogo { display:block !important; text-align:center; font-size:28px; margin:16px 0; }
+    }
+    @media (max-width:720px) {
+      #invoiceApp input, #invoiceApp select { width:100%; display:block; }
+    }
+
+    /* small helpers */
+    #invoiceApp .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+    #invoiceApp .muted { color:#666; font-size:13px; }
+  
+  </style>
+
+  <div class="card" id="mainPage">
+    
+    
+    <div style="position: relative; display: inline-block;">
+  <!-- زر البحث -->
+  <button id="searchBtn" style="padding: 1px 2px; background: #007bff; color: white; border: none; border-radius: 80px; cursor: pointer;">
+    🔍
+  </button>
+
+  
+  <input id="ia-search" 
+         placeholder="ابحث باسم الحساب..." 
+         style="display:none; width:200px; padding:10px; border-radius:10px; border:1px solid #ccc; outline:none; margin-right:5px;" />
+</div>
+
+<script>
+  const searchBtn = document.getElementById('searchBtn');
+  const searchInput = document.getElementById('ia-search');
+
+  searchBtn.addEventListener('click', () => {
+    if (searchInput.style.display === 'none') {
+      searchInput.style.display = 'inline-block';
+      searchInput.style.border = '0px solid #00ff';
+      searchInput.focus();
+    } else {
+      searchInput.style.display = 'none';
+    }
+  });
+</script>
+    
+    <div style="margin-top:10px;">
+      <button class="btn" id="ia-add-account">➕ حساب جديد</button>
+      
+      <button class="btn" id="ia-toggle-lang"></button>
+    </div>
+    <div id="ia-list" style="margin-top:14px;"></div>
+  </div>
+
+  <div class="card" id="accountPage" style="display:none;">
+    
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+      <h3 id="ia-account-title" style="margin:0;">📄 فاتورة الحساب</h3>
+      <div>
+        <button class="btn hide-on-export" id="ia-back">🔙 رجوع</button>
+      </div>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;flex-wrap:wrap;">
+      <div class="muted">
+        <strong>المحاسب إكس بلاس</strong><br />
+        <span id="ia-invoice-no"></span><br />
+        <span id="ia-invoice-date"></span>
+      </div>
+      <div id="printLogo" style="display:none;">المحاس</div>
+      <div class="muted"><strong>Smart AlCathr  </strong></div>
+    </div>
+
+    <div class="row" style="margin-top:120px;">
+      <input id="ia-item" placeholder="الصنف" />
+      <input id="ia-unit" placeholder="الوحدة" />
+      <input id="ia-qty" type="number" placeholder="الكمية" min="0" style="width:110px;" />
+      <input id="ia-price" type="number" placeholder="السعر" min="0" step="0.01" style="width:140px;" />
+      <select id="ia-status" style="width:140px;">
+        <option value="مدفوعة">نقد</option>
+        <option value="غير مدفوعة">غير مدفوعة</option>
+      </select>
+      <button class="btn hide-on-export" id="ia-add-item">➕ إضافة</button>
+    </div>
+
+    <table id="ia-table" style="margin-top:14px;">
+      <thead>
+        <tr><th>الصنف</th><th>الوحدة</th><th>الكمية</th><th>السعر</th><th>الإجمالي</th><th>الحالة</th><th class="hide-on-export"></th></tr>
+      </thead>
+      <tbody id="ia-tbody"></tbody>
+    </table>
+
+    <h3 style="text-align:left; margin-top:12px;">الإجمالي: <span id="ia-total">0.00</span></h3>
+
+    <div style="margin-top:10px;">  
+      <button class="btn hide-on-export" id="ia-print">🖨️ طباعة</button>
+      <button class="btn hide-on-export danger" id="ia-reset">🔄 مسح</button>
+      <button class="btn hide-on-export" id="ia-save">💾 حفظ</button>
+    </div>
+
+    <div id="ia-saved" style="margin-top:18px;"></div>
+  </div>
+
+  <!-- مكتبات (يمكن إزالتها إن كانت موجودة صفحة رئيسية) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <script>
+    (function(){
+      const app = document.getElementById('invoiceApp');
+
+      // بيانات محفوظة في localStorage تحت مفتاح وحيد
+      const STORE_KEY = 'ia_accounts_v1';
+      let accounts = JSON.parse(localStorage.getItem(STORE_KEY) || '[]');
+      let currentIndex = null;
+      let invoiceCounter = parseInt(localStorage.getItem('ia_inv_counter') || '1', 10);
+      let isArabic = true;
+
+      // عناصر
+      const mainPage = app.querySelector('#mainPage');
+      const accountPage = app.querySelector('#accountPage');
+      const listEl = app.querySelector('#ia-list');
+      const searchEl = app.querySelector('#ia-search');
+
+      const accountTitle = app.querySelector('#ia-account-title');
+      const invNoEl = app.querySelector('#ia-invoice-no');
+      const invDateEl = app.querySelector('#ia-invoice-date');
+
+      const itemEl = app.querySelector('#ia-item');
+      const unitEl = app.querySelector('#ia-unit');
+      const qtyEl = app.querySelector('#ia-qty');
+      const priceEl = app.querySelector('#ia-price');
+      const statusEl = app.querySelector('#ia-status');
+
+      const tbody = app.querySelector('#ia-tbody');
+      const totalEl = app.querySelector('#ia-total');
+      const savedEl = app.querySelector('#ia-saved');
+
+      // أزرار
+      const addAccountBtn = app.querySelector('#ia-add-account');
+      const toggleLangBtn = app.querySelector('#ia-toggle-lang');
+      const backBtn = app.querySelector('#ia-back');
+      const addItemBtn = app.querySelector('#ia-add-item');
+      const downloadPdfBtn = app.querySelector('#ia-download-pdf');
+      const shareBtn = app.querySelector('#ia-share');
+      const printBtn = app.querySelector('#ia-print');
+      const resetBtn = app.querySelector('#ia-reset');
+      const saveBtn = app.querySelector('#ia-save');
+
+      // ----- وظائف التخزين والعرض -----
+      function commit() {
+        localStorage.setItem(STORE_KEY, JSON.stringify(accounts));
+      }
+      function renderAccountList(filter = '') {
+  listEl.innerHTML = ''; // تنظيف القائمة أولاً
+  accounts.forEach((acc, idx) => {
+    if (filter && !acc.name.toLowerCase().includes(filter.toLowerCase())) return;
+
+    const savedCount = acc.saved.length;
+
+    let totalSavedSum = 0;
+    let totalProfit = 0;
+
+    acc.saved.forEach(invoice => {
+      invoice.data.forEach(item => {
+        const qty = item.qty || 0;
+        const price = item.price || 0;
+        const cost = item.cost || 0; // تكلفة الصنف، افتراضي 0 إذا غير موجود
+        totalSavedSum += qty * price;
+        totalProfit += qty * (price - cost);
+      });
+    });
+
+    const totalSum = totalSavedSum.toFixed(2);
+    const totalProfitFixed = totalProfit.toFixed(2);
+
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.style.display = 'flex';
+    card.style.justifyContent = 'space-between';
+    card.style.alignItems = 'center';
+    card.innerHTML = `
+      <div>
+        <strong>👤 ${escapeHtml(acc.name)}</strong><br />
+        <span style="color: blue; font-weight: bold;">: ${savedCount}</span><br />
+        <span style="color: orange; font-weight: bold;">: ${totalProfitFixed}</span><br />
+        <span class="muted">📞 ${escapeHtml(acc.phone || '-')}</span>
+      
+     
+        <button class="btn" data-idx="${idx}" data-act="open">📂 فتح</button>
+        
+    
+        <button class="btn danger" data-idx="${idx}" data-act="delete">🗑️ حذف</button>  <!-- زر الحذف هنا -->
+      </div>
+    `;
+    listEl.appendChild(card);
+  });
+
+  // أحداث أزرار القائمة
+  listEl.querySelectorAll('button').forEach(btn=>{
+    btn.onclick = (e)=>{
+      const idx = +btn.getAttribute('data-idx');
+      const act = btn.getAttribute('data-act');
+      if (act === 'open') openAccount(idx);
+      if (act === 'delete') {
+        if (!confirm('هل أنت متأكد من حذف الحساب؟')) return;
+        accounts.splice(idx,10);
+        commit();
+        renderAccountList(searchEl.value);
+      }
+      if (act === 'download') downloadAllSavedAsImage(idx);
+    };
+  });
+}
+
+function renderAccountList(filter = '') {
+  listEl.innerHTML = ''; // تنظيف القائمة أولاً
+  accounts.forEach((acc, idx) => {
+    if (filter && !acc.name.toLowerCase().includes(filter.toLowerCase())) return;
+
+    const savedCount = acc.saved.length;
+    let totalSavedSum = 0;
+    let totalProfit = 0;
+
+    acc.saved.forEach(invoice => {
+      invoice.data.forEach(item => {
+        const qty = item.qty || 0;
+        const price = item.price || 0;
+        const cost = item.cost || 0;
+        totalSavedSum += qty * price;
+        totalProfit += qty * (price - cost);
+      });
+    });
+
+    const totalProfitFixed = totalProfit.toFixed(2);
+
+    const imgSrc = acc.image || 'https://via.placeholder.com/50';
+
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.style.display = 'flex';
+    card.style.alignItems = 'center';
+    card.style.gap = '10px';
+
+    card.innerHTML = `
+      <img src="${imgSrc}" alt="🏦" style="width:50px;height:50px;border-radius:50%;object-fit:cover;">
+      <div>
+        <strong>👤 ${escapeHtml(acc.name)}</strong><br />
+        <span style="color: blue; font-weight: bold;">الفواتير: ${savedCount}</span><br />
+        <span style="color: orange; font-weight: bold;">اج: ${totalProfitFixed}</span><br />
+        <span class="muted">📞 ${escapeHtml(acc.phone || '-')}</span>
+        <br>
+        <button class="btn" data-idx="${idx}" data-act="changeImage">🏦اثبات</button>
+        <button class="btn" data-idx="${idx}" data-act="open">📂 فتح</button>
+        <button class="btn" data-idx="${idx}" data-act="downloadAll">📤تحميل</button>
+        <button class="btn danger" data-idx="${idx}" data-act="delete">🗑️ حذف</button>
+      </div>
+    `;
+    listEl.appendChild(card);
+  });
+
+  // أحداث الأزرار
+  listEl.querySelectorAll('button').forEach(btn => {
+    btn.onclick = () => {
+      const idx = +btn.getAttribute('data-idx');
+      const act = btn.getAttribute('data-act');
+
+      if (act === 'open') openAccount(idx);
+
+      if (act === 'delete') {
+        if (!confirm('هل أنت متأكد من حذف الحساب؟')) return;
+        accounts.splice(idx, 1);
+        commit();
+        renderAccountList(searchEl.value);
+      }
+
+      if (act === 'downloadAll') downloadAllInvoicesAsOne(idx);
+
+      if (act === 'changeImage') {
+        const fileInput = document.createElement("input");
+        fileInput.type = "file";
+        fileInput.accept = "image/*";
+        fileInput.onchange = (e) => {
+          const file = e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            accounts[idx].image = reader.result;
+            commit();
+            renderAccountList(searchEl.value);
+          };
+          reader.readAsDataURL(file);
+        };
+        fileInput.click();
+      }
+    };
+  });
+}
+
+// دالة تحميل جميع الفواتير في فاتورة واحدة
+function downloadAllInvoicesAsOne(idx) {
+  const acc = accounts[idx];
+  if (!acc || acc.saved.length === 0) {
+    alert("لا توجد فواتير محفوظة لهذا الحساب");
+    return;
+  }
+
+  let allInvoicesHTML = `
+    <div style="font-family: Arial; text-align:center;">
+      <h2>📄 تقرير جميع الفواتير</h2>
+      <h3>الحساب: ${escapeHtml(acc.name)}</h3>
+      <hr>
+      <table border="1" style="width:100%; border-collapse:collapse;">
+        <thead>
+          <tr>
+            <th>الصنف</th>
+            <th>الكمية</th>
+            <th>السعر</th>
+            <th>الإجمالي</th>
+          </tr>
+        </thead>
+        <tbody>
+  `;
+
+  acc.saved.forEach(invoice => {
+    invoice.data.forEach(item => {
+      const qty = item.qty || 0;
+      const price = item.price || 0;
+      const total = qty * price;
+      allInvoicesHTML += `
+        <tr>
+          <td>${escapeHtml(item.name || '')}</td>
+          <td>${qty}</td>
+          <td>${price}</td>
+          <td>${total.toFixed(2)}</td>
+        </tr>
+      `;
+    });
+  });
+
+  allInvoicesHTML += `
+        </tbody>
+      </table>
+    </div>
+  `;
+
+  const tempDiv = document.createElement("div");
+  tempDiv.innerHTML = allInvoicesHTML;
+  document.body.appendChild(tempDiv);
+
+  html2canvas(tempDiv).then(canvas => {
+    const link = document.createElement("a");
+    link.download = `تقرير-${acc.name}.png`;
+    link.href = canvas.toDataURL("image/png");
+    link.click();
+    tempDiv.remove();
+  });
+}      
+      
+      
+      
+      
+      
+      // فتح حساب
+      function openAccount(idx) {
+        currentIndex = idx;
+        const acc = accounts[idx];
+        accountTitle.textContent = `📄 فاتورة: ${acc.name}`;
+        invNoEl.textContent = `رقم الفاتورة: ${invoiceCounter}`;
+        invDateEl.textContent = `التاريخ: ${new Date().toLocaleDateString()}`;
+        mainPage.style.display = 'none';
+        accountPage.style.display = 'block';
+        renderInvoiceTable();
+        renderSaved();
+        clearInputs();
+      }
+
+      // العودة للقائمة
+      backBtn.onclick = ()=> {
+        accountPage.style.display = 'none';
+        mainPage.style.display = 'block';
+        currentIndex = null;
+      };
+
+      // إضافة حساب
+      addAccountBtn.onclick = ()=> {
+        const name = prompt('اسم الحساب:');
+        if (!name) return;
+        const phone = prompt('رقم الهاتف (اختياري):') || '';
+        accounts.push({ name, phone, invoices: [], saved: [] });
+        commit(); renderAccountList(searchEl.value);
+      };
+
+      // إضافة عنصر للفاتورة
+      addItemBtn.onclick = ()=> {
+        if (currentIndex === null) { alert('افتح حساب أولاً'); return; }
+        const item = (itemEl.value || '').trim();
+        const unit = (unitEl.value || '').trim() || '-';
+        const qty = parseFloat(qtyEl.value) || 0;
+        const price = parseFloat(priceEl.value) || 0;
+        const status = statusEl.value;
+        if (!item || qty <= 0 || price < 0) return alert('املأ الحقول بشكل صحيح');
+        accounts[currentIndex].invoices.push({ item, unit, qty, price, status });
+        commit(); renderInvoiceTable(); clearInputs();
+      };
+
+      // مسح الحقول
+      function clearInputs(){
+        itemEl.value=''; unitEl.value=''; qtyEl.value=''; priceEl.value='';
+        statusEl.value = statusEl.querySelector('option').value;
+      }
+
+      // عرض الجدول والحساب
+      function renderInvoiceTable() {
+        tbody.innerHTML = '';
+        let total = 0;
+        const invs = accounts[currentIndex].invoices || [];
+        invs.forEach((r, i)=>{
+          const sum = (r.qty || 0) * (r.price || 0);
+          total += sum;
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td>${escapeHtml(r.item)}</td>
+            <td>${escapeHtml(r.unit)}</td>
+            <td>${r.qty}</td>
+            <td>${(r.price||0).toFixed(2)}</td>
+            <td>${sum.toFixed(2)}</td>
+            <td>${escapeHtml(r.status)}</td>
+            <td class="hide-on-export"><button class="btn danger" data-i="${i}">❌</button></td>
+          `;
+          tbody.appendChild(tr);
+        });
+        totalEl.textContent = total.toFixed(2);
+
+        // أحداث حذف صف
+        tbody.querySelectorAll('button').forEach(b=>{
+          b.onclick = ()=> {
+            const idx = +b.getAttribute('data-i');
+            if (!confirm('حذف الصنف؟')) return;
+            accounts[currentIndex].invoices.splice(idx,1);
+            commit(); renderInvoiceTable();
+          };
+        });
+      }
+
+      // مسح الفاتورة الحالية
+      resetBtn.onclick = ()=> {
+        if (currentIndex === null) return alert('افتح حساب أولاً');
+        if (!confirm('مسح كل الأصناف؟')) return;
+        accounts[currentIndex].invoices = []; commit(); renderInvoiceTable();
+      };
+
+      // حفظ الفاتورة كمحفوظة
+      saveBtn.onclick = ()=> {
+        if (currentIndex === null) return alert('افتح حساب أولاً');
+        const invs = accounts[currentIndex].invoices || [];
+        if (!invs.length) return alert('لا توجد أصناف للحفظ');
+        const snap = JSON.parse(JSON.stringify(invs));
+        accounts[currentIndex].saved.push({ date: new Date().toLocaleString(), data: snap });
+        accounts[currentIndex].invoices = []; // خيار: إفراغ الحالي بعد الحفظ
+        commit(); renderSaved(); renderInvoiceTable();
+        alert('✅ تم حفظ الفاتورة');
+      };
+
+      // عرض المحفوظات
+      function renderSaved() {
+        savedEl.innerHTML = '';
+        const saved = accounts[currentIndex].saved || [];
+        if (!saved.length) { savedEl.innerHTML = '<p class="muted">لا توجد فواتير محفوظة.</p>'; return; }
+        saved.forEach((s, idx)=>{
+          const block = document.createElement('div');
+          block.className = 'card';
+          block.style.marginBottom='8px';
+          const itemsTxt = s.data.map(d=>`${escapeHtml(d.item)} — ${d.qty}×${d.price.toFixed(2)} = ${(d.qty*d.price).toFixed(2)}`).join('<br/>');
+          block.innerHTML = `
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;">
+              <div><strong>${escapeHtml(s.date)}</strong></div>
+              <div>
+                <button class="btn" data-s="${idx}" data-action="pdf">📄 PDF</button>
+                <button class="btn" data-s="${idx}" data-action="share">📤 مشاركة</button>
+                <button class="btn danger" data-s="${idx}" data-action="del">🗑️ حذف</button>
+              </div>
+            </div>
+            <div style="margin-top:8px;font-size:13px;color:#111;">${itemsTxt}</div>
+          `;
+          savedEl.appendChild(block);
+        });
+
+        // attach events
+        savedEl.querySelectorAll('button').forEach(b=>{
+          b.onclick = ()=> {
+            const sidx = +b.getAttribute('data-s');
+            const action = b.getAttribute('data-action');
+            if (action === 'pdf') downloadSavedAsPDF(sidx);
+            if (action === 'share') shareSavedAsImage(sidx);
+            if (action === 'del') {
+              if (!confirm('حذف الفاتورة المحفوظة؟')) return;
+              accounts[currentIndex].saved.splice(sidx,1); commit(); renderSaved();
+            }
+          };
+        });
+      }
+
+      // تنزيل فاتورة محفوظة كـ PDF
+      async function downloadSavedAsPDF(sidx) {
+        const data = accounts[currentIndex].saved[sidx];
+        const node = createInvoiceNodeForExport(data.date, data.data);
+        await exportNodeAsPDF(node, `فاتورة-${currentIndex+1}-${sidx+1}.pdf`);
+      }
+
+      // مشاركة محفوظة كصورة (Web Share API إن وُجد)
+      async function shareSavedAsImage(sidx) {
+        const data = accounts[currentIndex].saved[sidx];
+        const node = createInvoiceNodeForExport(data.date, data.data);
+        await exportNodeAsImageShare(node);
+      }
+
+      // تنزيل كل المحفوظات كصورة (للقائمة)
+      window.downloadAllSavedAsImage = function(accIdx) {
+        const acc = accounts[accIdx];
+        if (!acc || !acc.saved || !acc.saved.length) return alert('لا توجد محفوظات لهذا الحساب');
+        acc.saved.forEach(async (data, idx) => {
+          const node = createInvoiceNodeForExport(data.date, data.data);
+          await exportNodeAsImage(node, `فاتورة-${accIdx + 1}-${idx + 1}.png`);
+        });
+      };
+// دالة بسيطة لتحويل الأرقام إلى نص عربي (حتى 999999)
+   function numberToArabicText(num) {
+  if (isNaN(num)) return '';
+
+  const ones = ["","واحد","اثنان","ثلاثة","أربعة","خمسة","ستة","سبعة","ثمانية","تسعة"];
+  const teens = ["عشرة","أحد عشر","اثنا عشر","ثلاثة عشر","أربعة عشر","خمسة عشر","ستة عشر","سبعة عشر","ثمانية عشر","تسعة عشر"];
+  const tens = ["","","عشرون","ثلاثون","أربعون","خمسون","ستون","سبعون","ثمانون","تسعون"];
+  const hundreds = ["","مئة","مئتان","ثلاثمئة","أربعمئة","خمسمئة","ستمئة","سبعمئة","ثمانمئة","تسعمئة"];
+  const scales = ["","ألف","مليون","مليار"];
+
+  function threeDigitsToText(n) {
+    let str = '';
+    const h = Math.floor(n/100);
+    const rem = n % 100;
+
+    if(h > 0) str += hundreds[h];
+
+    if(rem > 0){
+      if(str) str += ' و ';
+      if(rem < 10) str += ones[rem];
+      else if(rem < 20) str += teens[rem-10];
+      else {
+        const t = Math.floor(rem/10);
+        const o = rem % 10;
+        if(o > 0) str += ones[o] + ' و ' + tens[t];
+        else str += tens[t];
+      }
+    }
+    return str;
+  }
+
+  let integerPart = Math.floor(num);
+  let fractionPart = Math.round((num - integerPart) * 100);
+
+  if(integerPart === 0) var text = "صفر";
+  else var text = "";
+
+  let groupIndex = 0;
+  while(integerPart > 0){
+    const group = integerPart % 1000;
+    if(group > 0){
+      const groupText = threeDigitsToText(group);
+      const scale = scales[groupIndex];
+      if(text) text = groupText + (scale ? ' ' + scale : '') + ' و ' + text;
+      else text = groupText + (scale ? ' ' + scale : '');
+    }
+    integerPart = Math.floor(integerPart / 1000);
+    groupIndex++;
+  }
+
+  if(fractionPart > 0) text += " و " + fractionPart + " هللة";
+  text += " ريال";
+
+  return text;
+}
+
+// اختبار
+console.log(numberToArabicText(24451));
+// الناتج: "أربعة وعشرون ألفًا وأربعمئة وواحد وخمسون ريال"   
+
+
+// إنشاء عنصر فاتورة للطباعة أو التصدير (مع الإجمالي مكتوب)
+function createInvoiceNodeForExport(date, items) {
+  const acc = accounts[currentIndex] || {};
+  const accName = acc.name || 'الحساب';
+  const accPhone = acc.phone || '-';
+  const invoiceNumber = invoiceCounter; // رقم الفاتورة
+
+  const totalValue = items.reduce((a, c) => a + c.qty * c.price, 0);
+  const totalText = numberToArabicText(Math.round(totalValue));
+
+  const container = document.createElement('div');
+  container.style.width = '900px';
+  container.style.padding = '20px';
+  container.style.direction = 'rtl';
+  container.style.fontFamily = "'Segoe UI', Tahoma, Geneva, Verdana, sans-serif";
+  container.style.background = '#fff';
+  container.style.borderRadius = '10px';
+  container.style.color = '#FF7522';
+  container.style.boxShadow = '0 0 12px rgba(0,0,0,0.1)';
+
+  container.innerHTML = `
+    <div style="display:flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+      <div style="font-weight:bold; font-size:14px; color:#FF5722;">الكاشر الذكي</div>
+      <div style="text-align:center;">
+        <div style="font-size:22px; font-weight:bold; color:#333;">الاخ //${escapeHtml(accName)}</div>
+        <div style="font-size:14px; color:#555;">📞 ${escapeHtml(accPhone)}</div>
+        <div style="font-size:16px; font-weight:bold; color:#FF5722;">الرقم: ${invoiceNumber}</div>
+      </div>
+      <div style="font-weight:bold; font-size:14px; color:#FF5722;">الكاشر الذكي</div>
+    </div>
+    <p style="margin-bottom:8px; font-weight:bold;">التاريخ: ${date}</p>
+    <table style="width:100%; border-collapse: collapse; margin-top:12px; table-layout: fixed; word-break: break-word;">
+      <thead>
+        <tr style="background:#f0f0f0;">
+          <th style="border: 1px solid #ddd; padding: 8px;">الصنف</th>
+          <th style="border: 1px solid #ddd; padding: 8px;">الوحدة</th>
+          <th style="border: 1px solid #ddd; padding: 8px; color:#2196F3;">الكمية</th>
+          <th style="border: 1px solid #ddd; padding: 8px; color:#2196F3;">السعر</th>
+          <th style="border: 1px solid #ddd; padding: 8px; color:#F44336;">الإجمالي</th>
+          <th style="border: 1px solid #ddd; padding: 8px;">الحالة</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${items.map(i => {
+          const sum = i.qty * i.price;
+          return `
+            <tr>
+              <td style="border: 1px solid #ddd; padding: 8px;">${escapeHtml(i.item)}</td>
+              <td style="border: 1px solid #ddd; padding: 8px;">${escapeHtml(i.unit)}</td>
+              <td style="border: 1px solid #ddd; padding: 8px; color:#2196F3;">${i.qty}</td>
+              <td style="border: 1px solid #ddd; padding: 8px; color:#2196F3;">${i.price.toFixed(2)}</td>
+              <td style="border: 1px solid #ddd; padding: 8px; color:#F44336;">${sum.toFixed(2)}</td>
+              <td style="border: 1px solid #ddd; padding: 8px;">${escapeHtml(i.status)}</td>
+            </tr>
+          `;
+        }).join('')}
+      </tbody>
+    </table>
+    <h3 style="text-align:left; margin-top:12px; color:#F44336;">
+      الإجمالي: ${totalValue.toFixed(2)}
+    </h3>
+    <p style="text-align:left; font-weight:bold; color:#F44;">
+      كتابة الإجمالي: ${totalText} ريال
+    </p>
+  `;
+  return container;
+}
+      // إنشاء عنصر فاتورة للطباعة أو التصدير
+      
+      async function exportNodeAsImage(node, filename = 'invoice.png') {
+        document.body.appendChild(node);
+        const canvas = await html2canvas(node);
+        document.body.removeChild(node);
+        const dataUrl = canvas.toDataURL('image/png');
+        const link = document.createElement('a');
+        link.href = dataUrl;
+        link.download = filename;
+        link.click();
+      }
+
+      // تصدير العنصر كصورة ثم المشاركة (إن كانت متاحة)
+      async function exportNodeAsImageShare(node) {
+        if (!navigator.canShare || !navigator.canShare()) {
+          alert('ميزة المشاركة غير مدعومة في هذا المتصفح.');
+          return;
+        }
+        document.body.appendChild(node);
+        const canvas = await html2canvas(node);
+        document.body.removeChild(node);
+        canvas.toBlob(blob => {
+          const file = new File([blob], 'فاتورة.png', { type: 'image/png' });
+          navigator.share({
+            files: [file],
+            title: 'فاتورة',
+            text: 'فاتورة الحساب المحفوظة'
+          }).catch(e => alert('فشل المشاركة: ' + e.message));
+        });
+      }
+
+      // تصدير العنصر كملف PDF
+      
+      
+      
+      
+      async function exportNodeAsPDF(node, filename = 'invoice.pdf') {
+        document.body.appendChild(node);
+        const canvas = await html2canvas(node);
+        document.body.removeChild(node);
+        const imgData = canvas.toDataURL('image/png');
+        const { jsPDF } = window.jspdf;
+        const pdf = new jsPDF({ orientation: 'portrait', unit: 'pt', format: 'a4' });
+        const pdfWidth = pdf.internal.pageSize.getWidth();
+        const pdfHeight = pdf.internal.pageSize.getHeight();
+        const imgProps = pdf.getImageProperties(imgData);
+        const pdfImgHeight = (imgProps.height * pdfWidth) / imgProps.width;
+        pdf.addImage(imgData, 'PNG', 0, 0, pdfWidth, pdfImgHeight);
+        pdf.save(filename);
+      }
+
+      // طباعة الفاتورة الحالية
+      printBtn.onclick = () => {
+        if (currentIndex === null) return alert('افتح حساب أولاً');
+        const acc = accounts[currentIndex];
+        if (!acc.invoices.length) return alert('لا توجد أصناف للطباعة');
+        const node = createInvoiceNodeForExport(new Date().toLocaleString(), acc.invoices);
+        const printWindow = window.open('', '_blank');
+        printWindow.document.write('<html><head><title>طباعة الفاتورة</title></head><body></body></html>');
+        printWindow.document.body.appendChild(node);
+        printWindow.document.close();
+        printWindow.focus();
+        setTimeout(() => {
+          printWindow.print();
+          printWindow.close();
+        }, 500);
+      };
+
+      // تبديل اللغة (مثال)
+      toggleLangBtn.onclick = () => {
+        isArabic = !isArabic;
+        if (isArabic) {
+          app.style.direction = 'rtl';
+          searchEl.placeholder = "🔍 ابحث باسم الحساب...";
+          addAccountBtn.textContent = "➕ حساب جديد";
+          toggleLangBtn.textContent = "🌐 تبديل اللغة";
+          accountTitle.textContent = accounts[currentIndex] ? `📄 فاتورة: ${accounts[currentIndex].name}` : "📄 فاتورة الحساب";
+        } else {
+          app.style.direction = 'ltr';
+          searchEl.placeholder = "🔍 Search Account Name...";
+          addAccountBtn.textContent = "➕ Add Account";
+          toggleLangBtn.textContent = "🌐 Toggle Language";
+          accountTitle.textContent = accounts[currentIndex] ? `Invoice: ${accounts[currentIndex].name}` : "Account Invoice";
+        }
+      };
+
+      // البحث
+      searchEl.addEventListener('input', () => {
+        renderAccountList(searchEl.value);
+      });
+
+      // Helper to escape HTML special chars
+      function escapeHtml(text) {
+        return text.replace(/[&<>"']/g, function(m) {
+          return {'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[m];
+        });
+      }
+
+      // بداية التطبيق
+      renderAccountList();
+
+    })();
+  </script>
+  
+</div>
+<!-- END: محصور داخل DIV واحد -->                                           
+        
+         </div>
+    <div class="page" id="page2"><div id="myAppRoot1"></div>
+<div id="myAppRoot1"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<script>
+function initMyApp(rootId){
+  const root = document.getElementById(rootId);
+  const shadow = root.attachShadow({mode:"open"});
+
+  shadow.innerHTML = `
+    <style>
+      * { box-sizing:border-box; font-family:Arial,sans-serif; }
+      .myApp_header {position:sticky; top:0; background:#007f; color:#0ff; padding:12px; font-weight:bold; text-align:center; z-index:100; display:flex; justify-content:space-between; align-items:center;}
+      .myApp_page {padding:12px; max-width:900px; margin:0 auto;}
+      .myApp_card {background:#fff; border-radius:10px; padding:14px; margin:10px 0; box-shadow:0 6px 18px rgba(20,20,30,0.06); display:flex; justify-content:space-between; align-items:center;}
+      .myApp_btn{padding:6px 12px; border:none; border-radius:6px; cursor:pointer;}
+      .myApp_btn.primary{background:#007f; color:#fff;}
+      .myApp_btn.danger{background:#e53e3e; color:#fff;}
+      .myApp_fab{position:fixed; bottom:22px; right:22px; width:60px; height:60px; border-radius:50%; background:#007f; color:#fff; font-size:28px; display:flex; align-items:center; justify-content:center; cursor:pointer; z-index:1000;}
+      .myApp_modal{display:none; position:fixed; inset:0; background:rgba(0,0,0,0.4); display:flex; align-items:center; justify-content:center; z-index:2000;}
+      .myApp_modal .myApp_modalContent{background:#fff; padding:16px; border-radius:10px; width:320px; text-align:center;}
+      .myApp_voucherList{margin-top:12px;}
+      .myApp_voucherItem{background:#fefefe; padding:12px; border-radius:10px; margin:8px 0; display:flex; justify-content:space-between; align-items:center; box-shadow:0 4px 10px rgba(0,0,0,0.05);}
+      .myApp_hiddenHolder{position:absolute; left:-9999px; top:0; width:1px; height:1px; overflow:hidden;}
+      .myApp_designedVoucher{width:800px; padding:24px; background:#fff; border:10px solid #f3e5b6; border-radius:12px; color:#111; font-family:Arial,sans-serif; position:relative;}
+      .myApp_floatingVoucherBtn {position: fixed; bottom: 30px; right: 20px; background: #f7b03b; color: #111; border-radius: 50px; padding: 12px 30px; font-size: 16px; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,90,90.2); z-index: 999; transition: 0.3s ease;}
+      .myApp_floatingVoucherBtn:hover { transform: scale(1.05); }
+      .myApp_settingsBtn { background:#0ff; color:#007f; border-radius:6px; padding:4px 8px; cursor:pointer; }
+    .myApp_header {
+  position: sticky;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: #2196f3;            /* اللون الأزرق الأساسي */
+  color: #fff;
+  font-weight: bold;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  box-shadow: 0 20px 6px rgba(0,0,0,0.1);
+  z-index: 1000;
+  border-radius: 0;
+  box-sizing: border-box;
+}
+
+/* عنوان الهيدر */
+.myApp_header span {
+  font-size: 18px;
+  letter-spacing: 20.5px;
+}
+
+/* أزرار الهيدر (بحث + إعدادات) */
+.myApp_header .myApp_settingsBtn {
+  background: #1976d2;
+  color: white;
+  border: none;
+  border-radius: 80px;
+  padding: 6px 10px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 70.20s ease;
+}
+
+/* تأثير عند المرور */
+.myApp_header .myApp_settingsBtn:hover {
+  background: #1565c0;
+}
+
+/* عند الضغط */
+.myApp_header .myApp_settingsBtn:active {
+  background: #0d47a1;
+}
+
+/* حاوية الأزرار */
+.myApp_header div {
+  display: flex;
+  gap: 8px;
+}
+    </style>
+
+    <div class="myApp_header">
+  <span>ادارة الحوالات</span>
+  <div style="display:flex; gap:6px;">
+    <button class="myApp_settingsBtn" id="myApp_searchToggleBtn">🔍</button>
+    <button class="myApp_settingsBtn" id="myApp_settingsBtn">⚙</button>
+  </div>
+</div>
+    <div class="myApp_page" id="myApp_homePage">
+  <div id="myApp_searchContainer" style="display:none; padding:8px 0;">
+  <input 
+    type="text" 
+    id="myApp_searchInput" 
+    placeholder="🔍 ابحث باسم الحساب أو رقمه..." 
+    style="width:100%; padding:10px; border-radius:60px; border:1px solid #70c; font-size:14px;"
+  >
+</div>
+      <div id="myApp_accountsContainer"></div>
+      <button class="myApp_fab" title="إضافة حساب">+</button>
+    </div>
+
+    <div class="myApp_page" id="myApp_accountPage" style="display:none;">
+      <button class="myApp_btn" id="myApp_closeAccBtn">◀ رجوع</button>
+      <h3 id="myApp_accTitle" style="margin-top:12px"></h3>
+      <button class="myApp_btn primary myApp_floatingVoucherBtn" id="myApp_addVoucherBtn">➕</button>
+      <div class="myApp_voucherList" id="myApp_voucherList"></div>
+      <div class="myApp_footerBar" id="myApp_footerBar" style="display:none;">
+        <span>: <b id="myApp_totalFor"></b> </span>
+        <span> : <b id="myApp_totalAgainst"></b> </span>
+      </div>
+    </div>
+
+    <div class="myApp_modal" id="myApp_accModal">
+      <div class="myApp_modalContent">
+        <h3>إضافة حساب</h3>
+        <input id="myApp_accName" placeholder="اسم الحساب" style="width:100%; padding:8px; margin:1px 0;" />
+        <input id="myApp_accNumber" placeholder="رقم / " style="width:100%; padding:8px; margin:6px 0;" />
+        <div style="display:flex; gap:6px;">
+          <button class="myApp_btn primary" id="myApp_saveAccBtn">حفظ</button>
+          <button class="myApp_btn" id="myApp_cancelAccBtn">إلغاء</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="myApp_modal" id="myApp_voucherModal">
+      <div class="myApp_modalContent">
+        <h3>إنشاء سند حوالة</h3>
+        <input id="myApp_sender" placeholder="اسم المرسل" style="width:100%; padding:8px; margin:6px 0;" />
+        <input id="myApp_receiver" placeholder="اسم المستلم" style="width:100%; padding:8px; margin:6px 0;" />
+        <input id="myApp_transferEntity" placeholder="جهة التحويل (: بنك الكريمي)" style="width:100%; padding:8px; margin:6px 0;" />
+        <input id="myApp_transferNumber" placeholder="رقم الحوالة" style="width:40%; padding:8px; margin:6px 0;" />
+        <input id="myApp_vAmount" type="number" placeholder="المبلغ" style="width:100%; padding:8px; margin:6px 0;" />
+        <input id="myApp_vNote" placeholder="ملاحظة (اختياري)" style="width:100%; padding:8px; margin:6px 0;" />
+        <div style="display:flex; gap:6px;">
+          <button class="myApp_btn primary" id="myApp_saveVoucherBtn">حفظ</button>
+          <button class="myApp_btn" id="myApp_cancelVoucherBtn">إلغاء</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="myApp_modal" id="myApp_settingsModal">
+      <div class="myApp_modalContent">
+        <h3>إعدادات الشعار</h3>
+        <input id="myApp_logoEN" placeholder="الاسم الإنجليزي" style="width:100%; padding:8px; margin:3px 0;" />
+        <input id="myApp_logoAR" placeholder="الاسم العربي" style="width:100%; padding:8px; margin:3px 0;" />
+        <input id="myApp_logoAddress" placeholder="العنوان" style="width:100%; padding:8px; margin:3px 0;" />
+        <input id="myApp_logoPhone" placeholder="الهاتف" style="width:100%; padding:8px; margin:3px 0;" />
+        <div style="display:flex; gap:6px; margin-top:6px;">
+          <button class="myApp_btn primary" id="myApp_saveSettingsBtn">حفظ</button>
+          <button class="myApp_btn" id="myApp_cancelSettingsBtn">إلغاء</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="myApp_hiddenHolder" id="myApp_hiddenHolder"></div>
+  `;
+
+  (function(shadowRoot){
+    let accounts = JSON.parse(localStorage.getItem(rootId+"_accounts") || "[]");
+    let currentAccountId = null;
+    let logoSettings = JSON.parse(localStorage.getItem(rootId+"_logoSettings") || "{}");
+
+    const saveData = ()=> localStorage.setItem(rootId+"_accounts", JSON.stringify(accounts));
+    const saveLogoSettings = ()=> localStorage.setItem(rootId+"_logoSettings", JSON.stringify(logoSettings));
+
+    const showModal=id=>shadowRoot.getElementById(id).style.display="flex";
+    const hideModal=id=>shadowRoot.getElementById(id).style.display="none";
+    const showPage=pageId=>{
+      shadowRoot.querySelectorAll(".myApp_page").forEach(p=>p.style.display="none");
+      shadowRoot.getElementById(pageId).style.display="block";
+    };
+
+    const numberToWords=num=>{
+      if(num===0) return "صفر";
+      const ones=["","واحد","اثنان","ثلاثة","أربعة","خمسة","ستة","سبعة","ثمانية","تسعة"];
+      const tens=["","عشرة","عشرون","ثلاثون","أربعون","خمسون","ستون","سبعون","ثمانون","تسعون"];
+      const teens=["عشرة","أحد عشر","اثنا عشر","ثلاثة عشر","أربعة عشر","خمسة عشر","ستة عشر","سبعة عشر","ثمانية عشر","تسعة عشر"];
+      const hundreds=["","مائة","مائتان","ثلاثمائة","أربعمائة","خمسمائة","ستمائة","سبعمائة","ثمانمائة"];
+      function convert_hundreds(n){
+        let words=[]; let h=Math.floor(n/100); let t=Math.floor((n%100)/10); let o=n%10;
+        if(h>0) words.push(hundreds[h]);
+        if(n%100>0){
+          if(n%100<10) words.push(ones[o]);
+          else if(n%100<20) words.push(teens[n%100-10]);
+          else { if(o>0) words.push(ones[o]+" و "+tens[t]); else words.push(tens[t]); }
+        }
+        return words.join(" و ");
+      }
+      let parts=[];
+      if(num>=1000000){
+        const millions=Math.floor(num/1000000);
+        if(millions===1) parts.push("مليون");
+        else if(millions===2) parts.push("مليونان");
+        else if(millions<=10) parts.push(convert_hundreds(millions)+" ملايين");
+        else parts.push(convert_hundreds(millions)+" مليون");
+        num%=1000000;
+      }
+      if(num>=1000){
+        const thousands=Math.floor(num/1000);
+        if(thousands===1) parts.push("ألف");
+        else if(thousands===2) parts.push("ألفان");
+        else if(thousands<=10) parts.push(convert_hundreds(thousands)+" آلاف");
+        else parts.push(convert_hundreds(thousands)+" ألف");
+        num%=1000;
+      }
+      if(num>0) parts.push(convert_hundreds(num));
+      return parts.join(" و ").trim();
+    };
+
+    const renderAccounts = (searchQuery = "") => {
+  const cont = shadowRoot.getElementById("myApp_accountsContainer");
+  cont.innerHTML = "";
+
+  // تصفية الحسابات حسب البحث
+  const filteredAccounts = accounts.filter(acc => {
+    const q = searchQuery.trim().toLowerCase();
+    return acc.name.toLowerCase().includes(q) || (acc.number && acc.number.toLowerCase().includes(q));
+  });
+
+  filteredAccounts.forEach(acc => {
+    const count = acc.vouchers.length;
+    const total = acc.vouchers.reduce((s, v) => s + v.amount, 0);
+    const el = document.createElement("div");
+    el.className = "myApp_card";
+    el.innerHTML = `
+      <div>${acc.name} — ${acc.number || ""} 
+        <span style="color:red;font-weight:bold;">(${count})</span> 
+        <span style="color:blue;font-weight:800;margin-right:1px;">[${total}]</span>
+      </div>
+      <div style="display:flex; gap:4px; margin-top:0px;">
+        <button class="myApp_btn primary" data-id="${acc.id}" data-action="open">فتح</button>
+        <button class="myApp_btn danger" data-id="${acc.id}" data-action="delete">حذف</button>
+      </div>`;
+    cont.appendChild(el);
+  });
+
+  if (filteredAccounts.length === 0) {
+    cont.innerHTML = `<div style="text-align:center; color:#777; margin-top:20px;">لا توجد نتائج مطابقة</div>`;
+  }
+};
+    // 🔍 التحكم في إظهار وإخفاء البحث
+const searchContainer = shadowRoot.getElementById("myApp_searchContainer");
+const searchBtn = shadowRoot.getElementById("myApp_searchToggleBtn");
+const searchInput = shadowRoot.getElementById("myApp_searchInput");
+
+searchBtn.addEventListener("click", () => {
+  const isVisible = searchContainer.style.display === "block";
+  searchContainer.style.display = isVisible ? "none" : "block";
+  if (!isVisible) {
+    searchInput.focus();
+  } else {
+    searchInput.value = "";
+    renderAccounts(); // إعادة عرض الكل بعد إغلاق البحث
+  }
+});
+
+// البحث الفوري عند الكتابة
+searchInput.addEventListener("input", e => {
+  renderAccounts(e.target.value);
+});
+    
+    const openAccount=id=>{
+      currentAccountId=id;
+      const acc=accounts.find(a=>a.id===id);
+      if(!acc) return;
+      showPage("myApp_accountPage");
+      shadowRoot.getElementById("myApp_accTitle").innerText = acc.name + (acc.number?" — "+acc.number:"");
+      shadowRoot.getElementById("myApp_footerBar").style.display="flex";
+      renderAccounts();
+      renderVouchers();
+    };
+
+    const closeAccount=()=>{
+      currentAccountId=null;
+      showPage("myApp_homePage");
+      shadowRoot.getElementById("myApp_footerBar").style.display="none";
+      renderAccounts();
+    };
+
+    const createAccount=()=>{
+      const name=shadowRoot.getElementById("myApp_accName").value.trim();
+      const number=shadowRoot.getElementById("myApp_accNumber").value.trim();
+      if(!name) return alert("أدخل اسم الحساب");
+      const acc={id:Date.now(), name, number, vouchers:[]};
+      accounts.push(acc); saveData(); renderAccounts();
+      shadowRoot.getElementById("myApp_accName").value="";
+      shadowRoot.getElementById("myApp_accNumber").value="";
+      hideModal("myApp_accModal");
+    };
+
+    const addVoucher=()=>{
+      const sender=shadowRoot.getElementById("myApp_sender").value.trim();
+      const receiver=shadowRoot.getElementById("myApp_receiver").value.trim();
+      const transferEntity=shadowRoot.getElementById("myApp_transferEntity").value.trim();
+      const transferNumber=shadowRoot.getElementById("myApp_transferNumber").value.trim();
+      const amount=shadowRoot.getElementById("myApp_vAmount").value.trim();
+      const note=shadowRoot.getElementById("myApp_vNote").value.trim();
+      if(!sender||!receiver||!transferEntity||!transferNumber||!amount) return alert("يرجى تعبئة جميع الحقول المطلوبة");
+      const acc=accounts.find(a=>a.id===currentAccountId);
+      if(!acc) return;
+      const v={id:Date.now(), sender, receiver, transferEntity, transferNumber, amount:Number(amount), note};
+      acc.vouchers.unshift(v); saveData(); hideModal("myApp_voucherModal");
+      ["myApp_sender","myApp_receiver","myApp_transferEntity","myApp_transferNumber","myApp_vAmount","myApp_vNote"].forEach(id=>shadowRoot.getElementById(id).value="");
+      renderVouchers();
+    };
+
+    const renderVouchers=()=>{
+      const acc=accounts.find(a=>a.id===currentAccountId);
+      const list=shadowRoot.getElementById("myApp_voucherList"); list.innerHTML="";
+      if(!acc) return;
+      acc.vouchers.forEach(v=>{
+        const item=document.createElement("div"); 
+        item.className="myApp_voucherItem";
+        const voucherText=`
+سند استلام حوالة
+رقم السند: ${v.id}
+المرسل: ${v.sender}
+المستلم: ${v.receiver}
+جهة التحويل: ${v.transferEntity}
+رقم الحوالة: ${v.transferNumber}
+المبلغ: ${v.amount} ر.ي (${numberToWords(v.amount)} ريال فقط لا غير)
+ملاحظة: ${v.note||"-"}
+        `;
+        item.innerHTML=`
+          <div>${v.type||"حوالة"} — ${v.amount} — ${v.note||""}
+          <div style="display:flex; gap:0px;">
+            <button class="myApp_btn primary" data-id="${v.id}" data-action="download">تحميل</button>
+            <button class="myApp_btn" data-id="${v.id}" data-action="shareWhatsapp">واتساب</button>
+            <button class="myApp_btn" data-id="${v.id}" data-action="deleteVoucher">حذف</button>
+          </div>
+        `;
+        item.querySelector('[data-action="shareWhatsapp"]').dataset.text=voucherText;
+        list.appendChild(item);
+      });
+    };
+
+    const createHiddenVoucherElement=(acc,v)=>{
+      const dv=document.createElement("div"); dv.className="myApp_designedVoucher";
+      const voucherNumber=String(Date.now()).slice(-4);
+      const amountText=numberToWords(v.amount)+" فقط لا غير";
+      const today=new Date();
+      dv.innerHTML=`
+        <div style="font-family:'Tahoma','Simplified Arabic'; direction:rtl; color:#000; background:#fff; padding:10px; border:1px solid #000; width:100%; box-sizing:border-box;">
+          <div style="text-align:center;">
+            <h2 style="margin:4px 0;">سند إستلام حوالة</h2>
+            <div style="font-size:13px;">صادر من تطبيق الكاشر الذكي</div>
+            <div style="margin-top:6px; font-weight:bold; font-size:14px;">التاريخ : ${today.toLocaleDateString("ar-EG")}</div>
+          </div>
+          <table style="width:100%; border-collapse:collapse; margin-top:10px; font-size:14px;">
+            <tr><td style="border:1px solid #000;">رقم السند</td><td style="border:1px solid #000; color:red;">${voucherNumber}</td>
+            <td style="border:1px solid #000;">سند إستلام حوالة</td><td style="border:1px solid #000; color:red;">${v.amount} ر.ي</td></tr>
+          <table style="width:100%; border-collapse:collapse; margin-top:8px; font-size:14px;">
+            <tr><td style="border:1px solid #000;">إلى حساب</td><td style="border:1px solid #000;">${v.receiver||''}</td></tr>
+            <tr><td style="border:1px solid #000;">مبلغ الحوالة</td><td style="border:1px solid #000;">${amountText}</td></tr>
+            <tr><td style="border:1px solid #000;">اسم المرسل</td><td style="border:1px solid #000;">${v.sender||''}</td></tr>
+            <tr><td style="border:1px solid #000;">اسم المستلم</td><td style="border:1px solid #000;">${v.receiver||''}</td></tr>
+            <tr><td style="border:1px solid #000;">جهة التحويل</td><td style="border:1px solid #000;">${v.transferEntity||''}</td></tr>
+            <tr><td style="border:1px solid #000;">رقم الحوالة</td><td style="border:1px solid #000;">${v.transferNumber||''}</td></tr>
+            <tr><td style="border:1px solid #000; font-weight:bold;">إجمالي المبلغ</td><td style="border:1px solid #000; font-weight:bold; color:red;">${v.amount} ر.ي</td></tr>
+          </table>
+          <div style="margin-top:25px; display:flex; justify-content:space-between; font-size:14px;">
+            <div>توقيع الموظف</div>
+            <div>اسم المستلم</div>
+            <div>رقم الهاتف</div>
+            <div>التوقيع</div>
+          </div>
+          <div style="text-align:left; font-size:12px; color:#333; margin-top:15px;">
+            ${today.toLocaleString("sv-SE")}
+          </div>
+        </div>
+      `;
+      return dv;
+    };
+
+    const downloadVoucher=(voucher)=>{
+      const acc=accounts.find(a=>a.id===currentAccountId);
+      if(!acc) return;
+      const dv=createHiddenVoucherElement(acc, voucher);
+      const holder=shadowRoot.getElementById("myApp_hiddenHolder");
+      holder.innerHTML=""; holder.appendChild(dv);
+      html2canvas(dv,{scale:2}).then(canvas=>{
+        const link=document.createElement("a");
+        link.download=`Voucher_${voucher.id}.png`;
+        link.href=canvas.toDataURL("image/png");
+        link.click();
+        holder.innerHTML="";
+      });
+    };
+
+    // ====== Events ======
+    shadowRoot.querySelector(".myApp_fab").addEventListener("click",()=>showModal("myApp_accModal"));
+    shadowRoot.getElementById("myApp_saveAccBtn").addEventListener("click",createAccount);
+    shadowRoot.getElementById("myApp_cancelAccBtn").addEventListener("click",()=>hideModal("myApp_accModal"));
+    shadowRoot.getElementById("myApp_addVoucherBtn").addEventListener("click",()=>showModal("myApp_voucherModal"));
+    shadowRoot.getElementById("myApp_saveVoucherBtn").addEventListener("click",addVoucher);
+    shadowRoot.getElementById("myApp_cancelVoucherBtn").addEventListener("click",()=>hideModal("myApp_voucherModal"));
+    shadowRoot.getElementById("myApp_closeAccBtn").addEventListener("click",closeAccount);
+    shadowRoot.getElementById("myApp_settingsBtn").addEventListener("click",()=>showModal("myApp_settingsModal"));
+    shadowRoot.getElementById("myApp_saveSettingsBtn").addEventListener("click",()=>{
+      logoSettings.logoEN=shadowRoot.getElementById("myApp_logoEN").value.trim();
+      logoSettings.logoAR=shadowRoot.getElementById("myApp_logoAR").value.trim();
+      logoSettings.address=shadowRoot.getElementById("myApp_logoAddress").value.trim();
+      logoSettings.phone=shadowRoot.getElementById("myApp_logoPhone").value.trim();
+      saveLogoSettings();
+      hideModal("myApp_settingsModal");
+    });
+    shadowRoot.getElementById("myApp_cancelSettingsBtn").addEventListener("click",()=>hideModal("myApp_settingsModal"));
+
+    shadowRoot.addEventListener("click",e=>{
+      const target=e.target;
+      const action=target.dataset.action;
+      const id=target.dataset.id;
+      if(!action) return;
+      if(action==="open") openAccount(Number(id));
+      else if(action==="delete"){
+        if(confirm("هل تريد حذف الحساب؟")){
+          accounts=accounts.filter(a=>a.id!=id);
+          saveData(); renderAccounts();
+        }
+      }
+      else if(action==="deleteVoucher"){
+        const acc=accounts.find(a=>a.id===currentAccountId);
+        if(acc && confirm("هل تريد حذف السند؟")){
+          acc.vouchers=acc.vouchers.filter(v=>v.id!=id);
+          saveData(); renderVouchers();
+        }
+      }
+      else if(action==="download"){
+        const acc=accounts.find(a=>a.id===currentAccountId);
+        if(acc){
+          const voucher=acc.vouchers.find(v=>v.id==id);
+          if(voucher) downloadVoucher(voucher);
+        }
+      }
+      else if(action==="shareWhatsapp"){
+        const text=encodeURIComponent(target.dataset.text);
+        window.open(`https://wa.me/?text=${text}`,"_blank");
+      }
+    });
+
+    renderAccounts();
+  })(shadow);
+}
+
+// ====== تهيئة النسختين ======
+initMyApp("myAppRoot1");
+initMyApp("myAppRoot1");
+</script>
+        
+    </div>
+    <div class="page" id="page3"> 
+
+
+
+    </div>
+
+
+        
+        
+        
+    </div> 
+    <div class="page" id="page13"><div style="color:red; font-weight:bold; line-height:1.8;">
+
+🎉 تم تفعيل النظام بنجاح (فترة تجريبية)
+
+شكرًا لاستخدامك نظامنا المحاسبي.
+
+تم تفعيل النسخة التجريبية.
+إذا كان النظام مناسبًا لعملك، يمكنك الترقية لمدة سنة كاملة مقابل 5$ فقط.
+
+مفتاح التفعيل يمنحك:
+- حفظ دائم للبيانات
+- تصدير البيانات
+- جميع المميزات بدون قيود
+
+للتواصل:
+واتساب – فيسبوك – تيليجرام
+
+مميزات النظام:
+1- سندات صرف
+2- فواتير بيع (نقدي وآجل)
+3- فواتير شراء
+4- إدارة الديون
+5- المصروفات
+6- المقاسات والتمتير
+7- الصناديق
+8- الطلبيات
+9- عرض سعر
+10-بيع مباشر
+شكرًا لثقتكم بنا.
+
+</div>
+      
+    </div>
+    <div class="page" id="page4"><!-- 👇 تقدر تحط أكثر من نسخة -->
+<div class="myAppRoot"></div>
+<div class=""></div>
+
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<script>
+(async function(){
+
+  document.querySelectorAll('.myAppRoot').forEach((root, index)=>{
+    const shadow = root.attachShadow({mode:'open'});
+
+    // ==== CSS + HTML كما عندك، بس بدون تغييرات كثيرة ====
+    shadow.innerHTML = `
+      <style>
+        * { box-sizing:border-box; font-family:Arial,sans-serif; }
+        .myApp_header {position:sticky; top:0; background:#007f; color:#0ff; padding:12px; font-weight:bold; text-align:center; z-index:100; display:flex; justify-content:space-between; align-items:center;}
+        .myApp_page {padding:12px; max-width:900px; margin:0 auto;}
+        .myApp_card {background:#fff; border-radius:10px; padding:14px; margin:10px 0; box-shadow:0 6px 18px rgba(20,20,30,0.06); display:flex; justify-content:space-between; align-items:center;}
+        .myApp_btn{padding:6px 12px; border:none; border-radius:6px; cursor:pointer;}
+        .myApp_btn.primary{background:#007f; color:#fff;}
+        .myApp_btn.danger{background:#e53e3e; color:#112;}
+        .myApp_fab{position:fixed; bottom:22px; right:22px; width:60px; height:60px; border-radius:50%; background:#007f; color:#f1f; font-size:28px; display:flex; align-items:center; justify-content:center; cursor:pointer; z-index:1000;}
+        .myApp_modal{display:none; position:fixed; inset:0; background:rgba(0,0,0,0.4); display:flex; align-items:center; justify-content:center; z-index:2000;}
+        .myApp_modal .myApp_modalContent{background:#fff; padding:16px; border-radius:10px; width:320px; text-align:center;}
+        .myApp_voucherList{margin-top:12px;}
+        .myApp_voucherItem{background:#fefefe; padding:12px; border-radius:10px; margin:8px 0; display:flex; justify-content:space-between; align-items:center; box-shadow:0 4px 10px rgba(0,0,0,0.05);}
+        .myApp_hiddenHolder{position:absolute; left:-9999px; top:0; width:1px; height:1px; overflow:hidden;}
+        .myApp_designedVoucher{width:800px; padding:24px; background:#f1f; border:10px solid #f3e5b6; border-radius:12px; color:#111; font-family:Arial,sans-serif; position:relative;}
+        .myApp_floatingVoucherBtn { position: fixed; bottom: 20px; right: 20px; background: #f7b03b; color: #111; border-radius: 50px; padding: 12px 20px; font-size: 16px; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.2); z-index: 9999; transition: 0.3s ease;}
+        .myApp_floatingVoucherBtn:hover { transform: scale(1.05); }
+        .myApp_settingsBtn { background:#0ff; color:#007f; border-radius:6px; padding:4px 8px; cursor:pointer; }
+      </style>
+
+      <div class="myApp_header">
+        <span>سندات صرف —  ${index+1}</span>
+        <button class="myApp_settingsBtn" id="myApp_settingsBtn">⚙ بيانات السند</button>
+      </div>
+
+      <div class="myApp_page" id="myApp_homePage">
+        <div id="myApp_accountsContainer"></div>
+        <button class="myApp_fab" title="">+</button>
+      </div>
+
+      <div class="myApp_page" id="myApp_accountPage" style="display:none;">
+        <button class="myApp_btn" id="myApp_closeAccBtn">◀ رجوع</button>
+        <h3 id="myApp_accTitle" style="margin-top:12px"></h3>
+        <button class="myApp_btn primary myApp_floatingVoucherBtn" id="myApp_addVoucherBtn">➕</button>
+        <div class="myApp_voucherList" id="myApp_voucherList"></div>
+      </div>
+
+      <!-- باقي المودالات نفس الكود اللي عندك -->
+      <div class="myApp_modal" id="myApp_accModal">
+        <div class="myApp_modalContent">
+          <h3>إضافة حساب</h3>
+          <input id="myApp_accName" placeholder="اسم الحساب" style="width:100%; padding:8px; margin:1px 0;" />
+          <input id="myApp_accNumber" placeholder="رقم /" style="width:100%; padding:8px; margin:6px 0;" />
+          <div style="display:flex; gap:6px;">
+            <button class="myApp_btn primary" id="myApp_saveAccBtn">حفظ</button>
+            <button class="myApp_btn" id="myApp_cancelAccBtn">إلغاء</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- مودال السندات -->
+      <div class="myApp_modal" id="myApp_voucherModal">
+        <div class="myApp_modalContent">
+          <h3>إنشاء سند</h3>
+          <input id="myApp_vAmount" type="number" placeholder="المبلغ" style="width:100%; padding:8px; margin:6px 0;" />
+          <input id="myApp_vType" placeholder="عليه" style="width:100%; padding:8px; margin:6px 0;" />
+          <input id="myApp_vNote" placeholder="البيان (البيان)" style="width:100%; padding:8px; margin:6px 0;" />
+          <div style="display:flex; gap:6px;">
+            <button class="myApp_btn primary" id="myApp_saveVoucherBtn">حفظ</button>
+            <button class="myApp_btn" id="myApp_cancelVoucherBtn">إلغاء</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- مودال الشعار -->
+      <div class="myApp_modal" id="myApp_settingsModal">
+        <div class="myApp_modalContent">
+          <h3></h3>
+          <input id="myApp_logoEN" placeholder="الاسم الإنجليزي" style="width:100%; padding:5px; margin:3px 0;" />
+          <input id="myApp_logoAR" placeholder="الاسم العربي" style="width:100%; padding:5px; margin:3px 0;" />
+          <input id="myApp_logoAddress" placeholder="العنوان" style="width:100%; padding:5px; margin:3px 0;" />
+          <input id="myApp_logoPhone" placeholder="الهاتف" style="width:100%; padding:5px; margin:3px 0;" />
+          <div style="display:flex; gap:6px; margin-top:6px;">
+            <button class="myApp_btn primary" id="myApp_saveSettingsBtn">حفظ</button>
+            <button class="myApp_btn" id="myApp_cancelSettingsBtn">إلغاء</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="myApp_hiddenHolder" id="myApp_hiddenHolder"></div>
+    `;
+
+    // 🔹 هنا نفس الكود JS اللي كتبته (إدارة الحسابات والسندات)،
+    // لكن نمرر له shadowRoot خاص بالنسخة هذه
+    (function(shadowRoot, storageKeySuffix){
+
+      let accounts = JSON.parse(localStorage.getItem('myApp_accounts_'+storageKeySuffix) || '[]');
+      let logoSettings = JSON.parse(localStorage.getItem('myApp_logoSettings_'+storageKeySuffix) || '{}');
+      let currentAccountId = null;
+
+      const saveData = ()=> localStorage.setItem('myApp_accounts_'+storageKeySuffix, JSON.stringify(accounts));
+      const saveLogoSettings = ()=> localStorage.setItem('myApp_logoSettings_'+storageKeySuffix, JSON.stringify(logoSettings));
+      
+      const showModal=id=>shadowRoot.getElementById(id).style.display='flex';
+    const hideModal=id=>shadowRoot.getElementById(id).style.display='none';
+    const showPage=(pageId)=>{
+      shadowRoot.querySelectorAll('.myApp_page').forEach(p=>p.style.display='none');
+      shadowRoot.getElementById(pageId).style.display='block';
+    };
+
+    const renderAccounts=()=>{
+      const cont=shadowRoot.getElementById('myApp_accountsContainer');
+      cont.innerHTML='';
+      accounts.forEach(acc=>{
+        const count = acc.vouchers.length;
+        const total = acc.vouchers.reduce((s,v)=> s+v.amount,0);
+        const el=document.createElement('div');
+        el.className='myApp_card';
+        el.innerHTML=`
+          <div>${acc.name} — ${acc.number||''} <span style="color:red;font-weight:bold;">(${count} سند)</span> <span style="color:blue;font-weight:bold;margin-right:80px;">[${total}]</span></div>
+          <div style="display:flex; gap:4px; margin-top:4px;">
+            <button class="myApp_btn primary" data-id="${acc.id}" data-action="open">فتح</button>
+        <button class="myApp_btn danger" data-id="${acc.id}" data-action="delete">حذف</button>
+          </div>`;
+        cont.appendChild(el);
+      });
+    };
+
+    const openAccount=id=>{
+      currentAccountId=id;
+      const acc=accounts.find(a=>a.id===id);
+      if(!acc) return;
+      showPage('myApp_accountPage');
+      shadowRoot.getElementById('myApp_accTitle').innerText = acc.name + (acc.number? ' — '+acc.number:'');
+      renderAccounts();
+      renderVouchers();
+      history.pushState({page:'accountPage'}, '', '');
+    };
+
+    const closeAccount=()=>{ currentAccountId=null; showPage('myApp_homePage'); renderAccounts(); };
+
+    const createAccount=()=>{
+      const name=shadowRoot.getElementById('myApp_accName').value.trim();
+      const number=shadowRoot.getElementById('myApp_accNumber').value.trim();
+      if(!name) return alert('أدخل اسم الحساب');
+      const acc={id:Date.now(), name, number, vouchers:[]};
+      accounts.push(acc); saveData();
+      renderAccounts();
+      shadowRoot.getElementById('myApp_accName').value='';
+      shadowRoot.getElementById('myApp_accNumber').value='';
+      hideModal('myApp_accModal');
+    };
+
+    const addVoucher=()=>{
+      const amount=shadowRoot.getElementById('myApp_vAmount').value.trim();
+      const type=shadowRoot.getElementById('myApp_vType').value.trim()||'عليه';
+      const note=shadowRoot.getElementById('myApp_vNote').value.trim();
+      if(!amount || isNaN(Number(amount))) return alert('أدخل مبلغ صالح');
+      const acc=accounts.find(a=>a.id===currentAccountId); if(!acc) return;
+      const v={id:Date.now(), amount:Number(amount), type, note};
+      acc.vouchers.unshift(v); saveData();
+      hideModal('myApp_voucherModal');
+      shadowRoot.getElementById('myApp_vAmount').value='';
+      shadowRoot.getElementById('myApp_vType').value='';
+      shadowRoot.getElementById('myApp_vNote').value='';
+      renderVouchers();
+    };
+
+    const renderVouchers=()=>{
+      const acc=accounts.find(a=>a.id===currentAccountId); 
+      const list=shadowRoot.getElementById('myApp_voucherList'); list.innerHTML='';
+      if(!acc) return;
+      acc.vouchers.forEach(v=>{
+        const item=document.createElement('div'); item.className='myApp_voucherItem';
+        item.innerHTML=`<div>${v.type} — ${v.amount} — ${v.note||''}</div>
+                        <div style="display:flex; gap:0px;">
+                          <button class="myApp_btn primary" data-id="${v.id}" data-action="download">تحميل</button>
+                          <button class="myApp_btn" data-id="${v.id}" data-action="deleteVoucher">حذف</button>
+                        </div>`;
+        list.appendChild(item);
+      });
+    };
+
+    // دوال السند مع شعار مخصص
+    // 🔹 دالة تحويل الرقم إلى نص بالعربية
+function numberToWords(num) {
+  if (num === 0) return "صفر";
+
+  const ones = ["", "واحد", "اثنان", "ثلاثة", "أربعة", "خمسة", "ستة", "سبعة", "ثمانية", "تسعة"];
+  const tens = ["", "عشرة", "عشرون", "ثلاثون", "أربعون", "خمسون", "ستون", "سبعون", "ثمانون", "تسعون"];
+  const teens = ["عشرة", "أحد عشر", "اثنا عشر", "ثلاثة عشر", "أربعة عشر", "خمسة عشر", "ستة عشر", "سبعة عشر", "ثمانية عشر", "تسعة عشر"];
+  const hundreds = ["", "مائة", "مائتان", "ثلاثمائة", "أربعمائة", "خمسمائة", "ستمائة", "سبعمائة", "ثمانمائة", "تسعمائة"];
+
+  function convert_hundreds(n) {
+    let words = [];
+    let h = Math.floor(n / 100);
+    let t = Math.floor((n % 100) / 10);
+    let o = n % 10;
+
+    if (h > 0) words.push(hundreds[h]);
+
+    if (n % 100 > 0) {
+      if (n % 100 < 10) {
+        words.push(ones[o]);
+      } else if (n % 100 < 20) {
+        words.push(teens[n % 100 - 10]);
+      } else {
+        if (o > 0) {
+          words.push(ones[o] + " و " + tens[t]);
+        } else {
+          words.push(tens[t]);
+        }
+      }
+    }
+
+    return words.join(" و ");
+  }
+
+  let parts = [];
+
+  if (num >= 1000000) {
+    const millions = Math.floor(num / 1000000);
+    if (millions === 1) parts.push("مليون");
+    else if (millions === 2) parts.push("مليونان");
+    else if (millions <= 10) parts.push(convert_hundreds(millions) + " ملايين");
+    else parts.push(convert_hundreds(millions) + " مليون");
+    num %= 1000000;
+  }
+
+  if (num >= 1000) {
+    const thousands = Math.floor(num / 1000);
+    if (thousands === 1) parts.push("ألف");
+    else if (thousands === 2) parts.push("ألفان");
+    else if (thousands <= 10) parts.push(convert_hundreds(thousands) + " آلاف");
+    else parts.push(convert_hundreds(thousands) + " ألف");
+    num %= 1000;
+  }
+
+  if (num > 0) {
+    parts.push(convert_hundreds(num));
+  }
+
+  return parts.join(" و ").trim();
+}
+
+// 🔹 ترقيم السندات (مرتب بأصفار)
+function getNextVoucherNumber() {
+  let last = parseInt(localStorage.getItem("lastVoucherNumber") || "0");
+  last++;
+  localStorage.setItem("lastVoucherNumber", last);
+  return String(last).padStart(4, "0"); // مثال: 1
+}
+
+// 🔹 إنشاء السند
+const createHiddenVoucherElement = (acc, v) => {
+  const dv = document.createElement('div');
+  dv.className = 'myApp_designedVoucher';
+  const voucherNumber = getNextVoucherNumber();
+  const amountText = numberToWords(v.amount) + " ريال فقط لا غير";
+  const today = new Date();
+  dv.innerHTML = `
+    <div style="display:flex;justify-content:space-between;font-size:14px;margin-bottom:5px;">
+      <div>
+        <b>${logoSettings.logoEN||'Smart ALCathr Pro'}</b><br>
+        ${logoSettings.address||'YEMEN \'A'}<br>
+        ${logoSettings.phone||'+967 713482908'}
+      </div>
+      <div style="text-align:right;">
+        <b>${logoSettings.logoAR||'الكاشر الذكي برو'}</b><br>
+        ${logoSettings.address||'الجمهورية اليمنية -'}<br>
+        ${logoSettings.phone||'+967 776819174'}
+      </div>
+    </div>
+    <h2 style="text-align:center;margin:5px 0;">سند صرف</h2>
+    <div style="border:1px solid #000;padding:4px;text-align:center;font-size:13px;margin-bottom:8px;">
+      هذا المستند صادر من تطبيق الكاشر الذكي برو 
+    </div>
+    <div style="text-align:center;font-size:14px;margin-bottom:8px;">
+      التاريخ : ${today.toLocaleDateString('ar-EG')}
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 2fr 1fr;border:1px solid #000;text-align:center;font-size:15px;margin-bottom:10px;">
+      <div style="border:1px solid #000;padding:6px;">
+        رقم السند<br><span style="color:red;font-weight:bold;">${voucherNumber}</span>
+      </div>
+      <div style="border:1px solid #000;padding:6px;">سند صرف</div>
+      <div style="border:1px solid #000;padding:6px;color:red;font-weight:bold;">${v.amount} ر.ي</div>
+    </div>
+    <div style="font-size:15px;margin:12px 0;">
+      <p>الأخ / ${acc.name} المحترم</p>
+      <p>عليكم مبلغ / ${amountText}</p>
+      <p>وذلك مقابل / ${v.note || "-"}</p>
+    </div>
+    <div style="display:flex;justify-content:space-between;text-align:center;margin-top:40px;font-size:14px;">
+      <div style="flex:1;border-top:1px solid #123;padding-top:5px;">المحاسب</div>
+      <div style="flex:1;border-top:1px solid #000;padding-top:5px;">المستلم</div>
+      <div style="flex:1;border-top:1px solid #000;padding-top:5px;">الختم/المدير</div>
+    </div>
+    <div style="text-align:left;font-size:12px;color:#333;margin-top:25px;">
+      ${today.toLocaleString('sv-SE')}
+    </div>
+  `;
+  return dv;
+};
+
+    const downloadDesignedVoucher=async(vId)=>{
+      const acc=accounts.find(a=>a.id===currentAccountId); if(!acc) return;
+      const v=acc.vouchers.find(x=>x.id===vId); if(!v) return;
+      const holder=shadowRoot.getElementById('myApp_hiddenHolder'); holder.innerHTML='';
+      const dv=createHiddenVoucherElement(acc,v); holder.appendChild(dv);
+      try{
+        await new Promise(r=>setTimeout(r,80));
+        const canvas=await html2canvas(dv,{scale:2, useCORS:true, backgroundColor:null});
+        const a=document.createElement('a'); a.href=canvas.toDataURL('image/png'); a.download=`سند_${acc.name}_${v.id}.png`; a.click();
+      }catch(e){console.error(e); alert('حدث خطأ');}finally{holder.innerHTML='';}
+    };
+
+    // ===== أحداث الأزرار =====
+    shadowRoot.querySelector('.myApp_fab').addEventListener('click', ()=>showModal('myApp_accModal'));
+    shadowRoot.getElementById('myApp_saveAccBtn').addEventListener('click', createAccount);
+    shadowRoot.getElementById('myApp_cancelAccBtn').addEventListener('click', ()=>hideModal('myApp_accModal'));
+    shadowRoot.getElementById('myApp_closeAccBtn').addEventListener('click', closeAccount);
+    shadowRoot.getElementById('myApp_addVoucherBtn').addEventListener('click', ()=>showModal('myApp_voucherModal'));
+    shadowRoot.getElementById('myApp_saveVoucherBtn').addEventListener('click', addVoucher);
+    shadowRoot.getElementById('myApp_cancelVoucherBtn').addEventListener('click', ()=>hideModal('myApp_voucherModal'));
+
+    // إعدادات الشعار
+    shadowRoot.getElementById('myApp_settingsBtn').addEventListener('click', ()=>{
+      shadowRoot.getElementById('myApp_logoEN').value = logoSettings.logoEN||'';
+      shadowRoot.getElementById('myApp_logoAR').value = logoSettings.logoAR||'';
+      shadowRoot.getElementById('myApp_logoAddress').value = logoSettings.address||'';
+      shadowRoot.getElementById('myApp_logoPhone').value = logoSettings.phone||'';
+      showModal('myApp_settingsModal');
+    });
+    shadowRoot.getElementById('myApp_saveSettingsBtn').addEventListener('click', ()=>{
+      logoSettings.logoEN = shadowRoot.getElementById('myApp_logoEN').value.trim()||'Smart AlCathr';
+      logoSettings.logoAR = shadowRoot.getElementById('myApp_logoAR').value.trim()||'الكاشر الذكي برو';
+      logoSettings.address = shadowRoot.getElementById('myApp_logoAddress').value.trim()||'YEMEN \'A';
+      logoSettings.phone = shadowRoot.getElementById('myApp_logoPhone').value.trim()||'+967 713482908';
+      saveLogoSettings();
+      hideModal('myApp_settingsModal');
+    });
+    shadowRoot.getElementById('myApp_cancelSettingsBtn').addEventListener('click', ()=>hideModal('myApp_settingsModal'));
+
+    // أزرار قائمة الحسابات والسندات
+    shadowRoot.addEventListener('click', (e)=>{
+      const btn = e.target;
+      if(!btn.dataset) return;
+      const id = Number(btn.dataset.id);
+      switch(btn.dataset.action){
+        case 'open': openAccount(id); break;
+        case 'delete': 
+          if(confirm('حذف الحساب؟')) {
+            accounts = accounts.filter(a=>a.id!==id);
+            saveData();
+            if(currentAccountId===id) currentAccountId=null;
+            renderAccounts();
+          }
+          break;
+        case 'deleteVoucher':
+          if(confirm('حذف السند؟')){
+            const acc = accounts.find(a=>a.id===currentAccountId); if(!acc) return;
+            acc.vouchers = acc.vouchers.filter(v=>v.id!==id);
+            saveData();
+            renderVouchers();
+          }
+          break;
+        case 'download':
+          downloadDesignedVoucher(id); break;
+      }
+    });
+
+    window.addEventListener('popstate', (event)=>{
+      if(currentAccountId){
+        closeAccount();
+        history.pushState(null,'','');
+      }
+    });
+
+    showPage('myApp_homePage');
+    renderAccounts();
+
+
+      // ✨ بقية الكود بالضبط مثل نسختك السابقة (renderAccounts, createAccount, addVoucher ...)
+      // بس يستعمل shadowRoot + storageKeySuffix.
+
+      // ...
+      // (تقدر تنسخ نفس كودك كامل وتلصقه هنا، بس مع تعديل save/load زي فوق)
+      // ...
+
+    })(shadow, index);
+
+  });
+
+})();
+</script>
+        
+    </div>        
+    <div class="page" id="page12">
+        
+      
+    </div>
+    <div class="page" id="page4">
+        
+    </div>
+    <div class="page" id="page5"><div id="myAppRoot1"></div>
+
+<style>
+* { box-sizing:border-box; font-family:Arial,sans-serif; margin:0; padding:0; }
+.myApp_header { position: sticky; top: 0; z-index: 9999; background:#007; color:#fff; padding:12px; text-align:center; }
+.myApp_header.yellow { background:#800 !important; color:#fff !important; }
+#headerTitle { font-size:18px; }
+#searchInput { display:none; margin-top:8px; width:86%; padding:8px; border-radius:8px; border:none; font-size:5px; }
+.myApp_page { padding:12px; max-width:900px; margin:0 auto; padding-bottom:100px; }
+.myApp_card { background:#fff; border-radius:4px; padding:8px; margin:10px 0; box-shadow:0 1px 8px rgba(0,0,0,0.06); display:flex; justify-content:space-between; align-items:center; }
+.myApp_btn{padding:6px 10px; border:none; border-radius:8px; cursor:pointer; font-size:14px;}
+.myApp_btn.primary{background:#007f; color:#fff;}
+.myApp_btn.danger{background:#e53e3e; color:#fff;}
+.myApp_fab{width:60px; height:60px; border-radius:50%; background:#007f; color:#fff; font-size:28px; display:flex; align-items:center; justify-content:center; cursor:pointer; box-shadow:0 8px 20px rgba(0,0,0,0.15);}
+.myApp_modal{display:none; position:fixed; inset:0; background:rgba(0,0,0,0.45); align-items:center; justify-content:center; z-index:2000; animation:fadeIn .18s ease;}
+@keyframes fadeIn{from{opacity:0; transform:scale(0.98);}to{opacity:1; transform:scale(1);}}
+.myApp_modalContent{ background:#fff; padding:16px; border-radius:10px; width:100%; max-width:480px; max-height:90%; display:flex; flex-direction:column; overflow:auto; position:relative; }
+.myApp_voucherList{margin-top:12px;}
+.myApp_voucherItem{background:#fefefe; padding:12px; border-radius:10px; margin:8px 0; display:flex; justify-content:space-between; align-items:center; box-shadow:0 4px 10px rgba(0,0,0,0.03);}
+.myApp_hiddenHolder{position:absolute; left:-9999px; top:0; width:1px; height:1px; overflow:hidden;}
+.myApp_designedVoucher{width:800px; padding:24px; background:#fff; border:6px solid #444; border-radius:12px; color:#111;}
+table { width:100%; border-collapse: collapse; margin-top:10px; font-size:14px; }
+table td, table th { border:1px solid #000; padding:6px; text-align:center; }
+table th { background:#f3f3f3; }
+.add-row-btn{position:sticky; bottom:0; background:#007f; color:#fff; font-size:16px; border:none; width:100%; padding:10px; border-radius:8px; cursor:pointer;}
+.trashCard{background:#fff6f6;border:1px solid #ffd1d1}
+input[type="number"]::-webkit-outer-spin-button, input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+#myApp_addAccountBtn, #myApp_addVoucherBtn, #myApp_trashBtn { position: fixed; z-index: 9999; }
+#myApp_addAccountBtn { bottom:22px; right:22px; }
+#myApp_addVoucherBtn { bottom:22px; right:22px; }
+#myApp_trashBtn { bottom:22px; left:22px; }
+</style>
+
+<div class="myApp_header">
+  <span id="headerTitle">عرظ سعر</span>
+  <button id="searchToggleBtn" style="position:absolute; left:12px; top:8px; background:none; border:none; color:#fff; font-size:20px; cursor:pointer;">🔍</button>
+  <input id="searchInput" placeholder="بحث عن اسم الحساب...او الرقم" />
+</div>
+
+<div class="myApp_page" id="myApp_homePage">
+  <div id="myApp_accountsContainer"></div>
+  <button class="myApp_fab" id="myApp_addAccountBtn" title="إضافة حساب">+</button>
+</div>
+
+<div class="myApp_page" id="myApp_accountPage" style="display:none;">
+  <div style="display:flex; gap:8px; align-items:center;">
+    <button class="myApp_btn" id="myApp_closeAccBtn">◀ رجوع</button>
+    <h3 id="myApp_accTitle" style="margin:0; flex:1"></h3>
+    <button class="myApp_btn" id="myApp_trashBtn">🗑️ المحذوفات</button>
+  </div>
+  <div style="margin-top:px;">
+    <button class="myApp_btn primary" id="myApp_shareAllBtn">
+      
+  </div>
+  <div class="myApp_voucherList" id="myApp_voucherList"></div>
+  <button class="myApp_fab" id="myApp_addVoucherBtn" title="إضافة فاتورة">➕</button>
+</div>
+
+<div class="myApp_page" id="myApp_trashPage" style="display:none;">
+  <div style="display:flex; gap:8px; align-items:center;">
+    <button class="myApp_btn" id="trashBackBtn">◀ رجوع</button>
+    <h3 style="margin:0; flex:1">الفواتير المحذوفة</h3>
+  </div>
+  <div id="trashVouchers" style="margin-top:12px"></div>
+</div>
+
+<div class="myApp_modal" id="myApp_voucherModal">
+  <div class="myApp_modalContent">
+    <h3 style="text-align:center">إنشاء فاتورة</h3>
+    <div id="voucherRows"></div>
+    <button class="add-row-btn" id="addRowBtn">➕ إضافة</button>
+    <div style="margin-top:10px; display:flex; gap:8px; justify-content:flex-end;">
+      <button class="myApp_btn primary" id="myApp_saveVoucherBtn">💾 حفظ</button>
+      <button class="myApp_btn" id="myApp_cancelVoucherBtn">❌ إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<div class="myApp_modal" id="myApp_accModal">
+  <div class="myApp_modalContent">
+    <h3>إضافة حساب</h3>
+    <input id="myApp_accName" placeholder="اسم الحساب" style="width:100%; padding:8px; margin:8px 0;" />
+    <input id="myApp_accNumber" placeholder="رقم الحساب" style="width:100%; padding:8px; margin:8px 0;" />
+    <div style="display:flex; gap:8px; justify-content:flex-end;">
+      <button class="myApp_btn primary" id="myApp_saveAccBtn">حفظ</button>
+      <button class="myApp_btn" id="myApp_cancelAccBtn">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<div class="myApp_hiddenHolder" id="myApp_hiddenHolder"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+
+<script>
+/* ============================
+      حفظ البيانات
+=============================*/
+let accounts = JSON.parse(localStorage.getItem("myApp_accounts") || "[]");
+let trash = JSON.parse(localStorage.getItem("myApp_trash") || "[]");
+let currentAccountId = null;
+
+const saveData = ()=> localStorage.setItem("myApp_accounts", JSON.stringify(accounts));
+const saveTrash = ()=> localStorage.setItem("myApp_trash", JSON.stringify(trash));
+
+/* ============================
+      عرض الصفحات
+=============================*/
+const showPage = pageId => {
+  document.querySelectorAll(".myApp_page").forEach(p => p.style.display = "none");
+  document.getElementById(pageId).style.display = "block";
+
+  const header = document.querySelector(".myApp_header");
+  const headerTitle = document.getElementById("headerTitle");
+  const searchInput = document.getElementById("searchInput");
+
+  if (pageId === "myApp_accountPage") {
+    header.classList.add("yellow");
+    headerTitle.innerText = accounts.find(a => a.id === currentAccountId)?.name || "";
+    searchInput.style.display = "none";
+    document.getElementById("searchToggleBtn").style.display = "none";
+  } else {
+    header.classList.remove("yellow");
+    headerTitle.innerText = "عرظ سعر";
+    searchInput.style.display = "none";
+    document.getElementById("searchToggleBtn").style.display = "block";
+  }
+};
+
+/* ============================
+         الحسابات
+=============================*/
+const renderAccounts=()=>{
+  const cont=document.getElementById("myApp_accountsContainer");
+  cont.innerHTML="";
+  accounts.forEach(acc=>{
+    const el=document.createElement("div");
+    el.className="myApp_card";
+    el.innerHTML=`<div>${acc.name} — ${acc.number||""}</div>
+      <div style="display:flex; gap:9px;">
+        <button class="myApp_btn primary" data-id="${acc.id}" data-action="open">فتح</button>
+        <button class="myApp_btn danger" data-id="${acc.id}" data-action="delete">حذف</button>
+      </div>`;
+    cont.appendChild(el);
+  });
+};
+
+const openAccount=id=>{
+  currentAccountId=id;
+  showPage("myApp_accountPage");
+  renderVouchers();
+};
+
+const createAccount=()=>{
+  const name=document.getElementById("myApp_accName").value.trim();
+  const number=document.getElementById("myApp_accNumber").value.trim();
+  if(!name) return alert("أدخل اسم الحساب");
+  accounts.unshift({id:Date.now(), name, number, vouchers:[]});
+  saveData();
+  renderAccounts();
+  hideModal("myApp_accModal");
+};
+
+const closeAccount=()=>{ currentAccountId=null; showPage("myApp_homePage"); renderAccounts(); };
+
+/* ============================
+            فواتير
+=============================*/
+const addVoucherRow=()=>{
+  const container=document.getElementById("voucherRows");
+  const row=document.createElement("div");
+  row.style.display="flex"; 
+  row.style.gap="6px"; 
+  row.style.margin="6px 0";
+  row.innerHTML=`<input placeholder="الصنف" style="flex:2;padding:8px;">
+    <input placeholder="الوحدة" style="flex:1;padding:8px;">
+    <input type="number" placeholder="الكمية" style="flex:1;padding:8px;">
+    <input type="number" placeholder="السعر" style="flex:1;padding:8px;">`;
+  container.appendChild(row);
+};
+
+const addVoucher=()=>{
+  const rows=document.querySelectorAll("#voucherRows div");
+  const acc=accounts.find(a=>a.id===currentAccountId); 
+  if(!acc) return;
+
+  const items=[];
+  rows.forEach(r=>{
+    const [item,unit,qty,price]=Array.from(r.querySelectorAll("input")).map(i=>i.value.trim());
+    if(item && unit && qty && price){
+      items.push({item,unit,qty:+qty,price:+price,amount:+qty*+price});
+    }
+  });
+
+  if(!items.length) return alert("أضف صنف واحد على الأقل");
+
+  acc.vouchers.unshift({id:Date.now(),items});
+  saveData();
+  hideModal("myApp_voucherModal");
+  renderVouchers();
+};
+
+const renderVouchers=()=>{
+  const acc=accounts.find(a=>a.id===currentAccountId); 
+  if(!acc) return;
+
+  const list=document.getElementById("myApp_voucherList");
+  list.innerHTML="";
+
+  acc.vouchers.forEach(v=>{
+    const total=v.items.reduce((s,i)=>s+i.amount,0);
+    const item=document.createElement("div");
+    item.className="myApp_voucherItem";
+    item.innerHTML=`<div>فاتورة - الإجمالي ${total} ر.ي</div>
+      <div style="display:flex; gap:4px;">
+        <button class="myApp_btn primary" data-id="${v.id}" data-action="download">تحميل</button>
+        <button class="myApp_btn primary" data-id="${v.id}" data-action="share">مشاركة</button>
+        <button class="myApp_btn danger" data-id="${v.id}" data-action="deleteVoucher">حذف</button>
+      </div>`;
+    list.appendChild(item);
+  });
+};
+
+    
+/* ============================
+   إنشاء باركود من نص الفاتورة
+=============================*/
+const generateBarcode = (text) => {
+  const canvas = document.createElement("canvas");
+  const ctx = canvas.getContext("2d");
+  canvas.width = 300;
+  canvas.height = 80;
+
+  ctx.fillStyle = "#fff";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  ctx.fillStyle = "#000";
+  ctx.font = "28px Arial";
+  ctx.fillText(`*${text}*`, 20, 50);
+
+  return canvas.toDataURL("image/png");
+};
+
+/* ============================
+   مشاركة فاتورة واحدة (معدلة)
+=============================*/
+const shareVoucherAsImage = async (v) => {
+  const acc = accounts.find(a => a.id === currentAccountId);
+  const accName = acc?.name || "";
+  const invoiceNumber = v.id;
+  const barcodeImage = generateBarcode(invoiceNumber);
+
+  const dv = document.createElement("div");
+  dv.className = "myApp_designedVoucher";
+
+  const today = new Date().toLocaleDateString("ar-EG");
+  let rows = "";
+  v.items.forEach(i => rows += 
+    `<tr><td>${i.item}</td><td>${i.unit}</td><td>${i.qty}</td><td>${i.price}</td><td>${i.amount}</td></tr>`
+  );
+
+  const total = v.items.reduce((s, i) => s + i.amount, 0);
+
+  dv.innerHTML = `
+    <h2 style="text-align:center;margin:0;">فاتورة</h2>
+    <div style="text-align:center;margin:6px 0;">
+      <strong>اسم الحساب:</strong> ${accName}<br>
+      <strong>رقم الفاتورة:</strong> ${invoiceNumber}<br>
+      <strong>التاريخ:</strong> ${today}
+    </div>
+
+    <div style="text-align:center;">
+      <img src="${barcodeImage}" style="width:220px;height:60px;"/>
+    </div>
+
+    <table>
+      <tr>
+        <th>الصنف</th><th>الوحدة</th><th>الكمية</th>
+        <th>السعر</th><th>الإجمالي</th>
+      </tr>
+      ${rows}
+      <tr><th colspan="4">المجموع</th><th>${total}</th></tr>
+    </table>
+  `;
+
+  const holder = document.getElementById("myApp_hiddenHolder");
+  holder.innerHTML = "";
+  holder.appendChild(dv);
+
+  const canvas = await html2canvas(dv, { scale: 2 });
+  const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/png"));
+  const file = new File([blob], `Invoice_${invoiceNumber}.png`, { type:"image/png" });
+
+  if (navigator.canShare && navigator.canShare({ files:[file] })) {
+    navigator.share({ files:[file], title:"فاتورة", text:"فاتورة أصناف" }).catch(console.log);
+  } else {
+    const url = URL.createObjectURL(blob);
+    alert("الجهاز لا يدعم المشاركة — افتح الرابط وحمّل الصورة:\n" + url);
+  }
+};
+
+/* ============================
+   مشاركة جميع الفواتير (معدلة)
+=============================*/
+const shareAllVouchersAsImage = async () => {
+  const acc = accounts.find(a => a.id === currentAccountId);
+  if(!acc || !acc.vouchers.length) return alert("لا توجد فواتير");
+
+  const container = document.createElement("div");
+  container.style.background = "#fff";
+  container.style.padding = "16px";
+  container.style.color = "#000";
+
+  acc.vouchers.forEach(v => {
+    const barcodeImage = generateBarcode(v.id);
+
+    let rows = "";
+    v.items.forEach(i =>
+      rows += `<tr><td>${i.item}</td><td>${i.unit}</td><td>${i.qty}</td><td>${i.price}</td><td>${i.amount}</td></tr>`
+    );
+
+    const total = v.items.reduce((s,i)=>s+i.amount,0);
+
+    container.innerHTML += `
+      <h3 style="text-align:center;">فاتورة رقم ${v.id}</h3>
+
+      <div style="text-align:center;margin:6px 0;">
+        <strong>اسم الحساب:</strong> ${acc.name}<br>
+        <strong>التاريخ:</strong> ${new Date().toLocaleDateString("ar-EG")}
+      </div>
+
+      <div style="text-align:center;">
+        <img src="${barcodeImage}" style="width:220px;height:60px;">
+      </div>
+
+      <table style="width:100%; border-collapse:collapse; margin-top:8px;">
+        <tr><th>الصنف</th><th>الوحدة</th><th>الكمية</th><th>السعر</th><th>الإجمالي</th></tr>
+        ${rows}
+        <tr><th colspan="4">المجموع</th><th>${total}</th></tr>
+      </table>
+      <hr style="margin:18px 0;">
+    `;
+  });
+
+  const holder = document.getElementById("myApp_hiddenHolder");
+  holder.innerHTML = "";
+  holder.appendChild(container);
+
+  const canvas = await html2canvas(container, { scale: 2 });
+  const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/png"));
+  const file = new File([blob], "AllVouchers.png", { type:"image/png" });
+
+  if(navigator.canShare && navigator.canShare({ files:[file] })) {
+    navigator.share({ files:[file], title:"كل الفواتير" }).catch(console.log);
+  } else {
+    const url = URL.createObjectURL(blob);
+    alert("الجهاز لا يدعم المشاركة — افتح الرابط وحمّل الصورة:\n" + url);
+  }
+};
+
+/* ============================
+            مودالات
+=============================*/
+const showModal=id=>document.getElementById(id).style.display="flex";
+const hideModal=id=>document.getElementById(id).style.display="none";
+
+/* ============================
+            أحداث
+=============================*/
+document.getElementById("myApp_addAccountBtn").addEventListener("click",()=>showModal("myApp_accModal"));
+document.getElementById("myApp_saveAccBtn").addEventListener("click",createAccount);
+document.getElementById("myApp_cancelAccBtn").addEventListener("click",()=>hideModal("myApp_accModal"));
+
+document.getElementById("myApp_addVoucherBtn").addEventListener("click",()=>{
+  document.getElementById("voucherRows").innerHTML="";
+  addVoucherRow();
+  showModal("myApp_voucherModal");
+});
+
+document.getElementById("myApp_saveVoucherBtn").addEventListener("click",addVoucher);
+document.getElementById("myApp_cancelVoucherBtn").addEventListener("click",()=>hideModal("myApp_voucherModal"));
+document.getElementById("addRowBtn").addEventListener("click",addVoucherRow);
+
+document.getElementById("myApp_closeAccBtn").addEventListener("click", closeAccount);
+document.getElementById("myApp_shareAllBtn").addEventListener("click", shareAllVouchersAsImage);
+
+/* ============================
+              بحث
+=============================*/
+document.getElementById("searchToggleBtn").addEventListener("click", () => {
+  const inp = document.getElementById("searchInput");
+  inp.style.display = inp.style.display === "block" ? "none" : "block";
+  inp.focus();
+});
+
+document.getElementById("searchInput").addEventListener("input", e => {
+  const val = e.target.value.toLowerCase();
+  const cont = document.getElementById("myApp_accountsContainer");
+  cont.querySelectorAll(".myApp_card").forEach(c => {
+    const name = c.querySelector("div").innerText.toLowerCase();
+    c.style.display = name.includes(val) ? "flex" : "none";
+  });
+});
+
+/* ============================
+         المحذوفات
+=============================*/
+document.getElementById("myApp_trashBtn").addEventListener("click", () => {
+  showPage("myApp_trashPage");
+  renderTrash();
+});
+
+document.getElementById("trashBackBtn").addEventListener("click", () => { 
+  showPage("myApp_accountPage"); 
+});
+
+const renderTrash = () => {
+  const cont = document.getElementById("trashVouchers");
+  cont.innerHTML = "";
+  trash.forEach(v => {
+    const div = document.createElement("div");
+    div.className = "myApp_voucherItem trashCard";
+
+    div.innerHTML = `
+      <div>فاتورة محذوفة</div>
+      <div style="display:flex; gap:4px;">
+        <button class="myApp_btn primary" data-id="${v.id}" data-action="restore">استرجاع</button>
+        <button class="myApp_btn danger" data-id="${v.id}" data-action="deleteTrash">حذف نهائي</button>
+      </div>`;
+    cont.appendChild(div);
+  });
+};
+
+/* ============================
+     التعامل مع جميع الأزرار
+=============================*/
+document.addEventListener("click", e => {
+  const t = e.target, action = t.dataset.action, id = Number(t.dataset.id);
+  if (!action) return;
+
+  if (action === "open") openAccount(id);
+
+  else if (action === "delete") { 
+    if (confirm("حذف الحساب؟")) { 
+      accounts = accounts.filter(x => x.id !== id);
+      saveData(); 
+      renderAccounts(); 
+    } 
+  }
+
+  else if (action === "deleteVoucher") {
+    const acc = accounts.find(a => a.id === currentAccountId);
+    if (!acc) return;
+
+    const idx = acc.vouchers.findIndex(v => v.id === id);
+    if (idx > -1 && confirm("حذف الفاتورة؟")) {
+      trash.unshift(acc.vouchers[idx]);
+      acc.vouchers.splice(idx, 1);
+      saveData(); 
+      saveTrash();
+      renderVouchers();
+    }
+  }
+
+  else if (action === "download" || action === "share") {
+    const acc = accounts.find(a => a.id === currentAccountId);
+    const v = acc?.vouchers.find(v => v.id === id);
+    if (v) shareVoucherAsImage(v);
+  }
+
+  else if (action === "restore") {
+    const idx = trash.findIndex(v => v.id === id);
+    if (idx > -1) {
+      const v = trash[idx];
+      const acc = accounts.find(a => a.id === currentAccountId);
+      if (acc) acc.vouchers.unshift(v);
+      trash.splice(idx, 1);
+      saveData(); 
+      saveTrash();
+      renderVouchers();
+      renderTrash();
+    }
+  }
+
+  else if (action === "deleteTrash") {
+    const idx = trash.findIndex(v => v.id === id);
+    if (idx > -1 && confirm("حذف نهائي؟")) {
+      trash.splice(idx, 1);
+      saveTrash();
+      renderTrash();
+    }
+  }
+});
+
+/* ============================
+        التشغيل الأولي
+=============================*/
+renderAccounts();
+</script>
+        
+      
+    </div>
+    <div class="page" id="page6"><div id="myApp_mainContainer"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<script>
+function initMyApp(rootId){
+  const root=document.getElementById(rootId);
+  const shadow=root.attachShadow({mode:"open"});
+
+  shadow.innerHTML=`
+  <style>
+    *{box-sizing:border-box;font-family:Tahoma;margin:0;padding:0}
+    .header{position:fixed;top:0;left:0;right:0;height:60px;background:#28a745;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 12px;font-weight:bold;z-index:1000;box-shadow:0 2px 6px rgba(0,0,0,.2);}
+    .header span{font-size:18px}
+    .backBtn{background:#fff;color:#000;border:1px solid #ccc;padding:6px 12px;border-radius:8px;font-weight:bold;cursor:pointer;margin-right:12px}
+    .page{padding:72px 12px 12px 12px;max-width:900px;margin:auto}
+    .card,.voucher{background:#fff;padding:12px;margin:8px 0;border-radius:8px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+    button{border:none;border-radius:6px;padding:6px 10px;cursor:pointer}
+    .primary{background:#007f;color:#fff}
+    .danger{background:#e53e3e;color:#fff}
+    .fab{position:fixed;right:20px;bottom:20px;width:60px;height:60px;border-radius:50%;background:#007f;color:#fff;font-size:28px}
+    .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.4);align-items:center;justify-content:center;z-index:2000}
+    .box{background:#fff;width:100%;max-width:500px;border-radius:12px;display:flex;flex-direction:column;max-height:80vh}
+    .body{padding:16px;overflow:auto;flex:1}
+    .footer{border-top:1px solid #eee;padding:10px;display:flex;gap:6px;justify-content:flex-end;align-items:center}
+    .row{display:flex;gap:6px;margin:6px 0}
+    .row input{flex:1;padding:8px;border:1px solid #ccc;border-radius:6px}
+    .row input:first-child{flex:2}
+    .row button{background:#e53e3e;color:#fff}
+    .summary{position:sticky;top:px;background:#f6f6$6;display:flex;justify-content:space-between;padding:px;border-radius:px;z-index:900;margin-bottom:px}
+    .hidden{position:absolute;left:-9999px}
+    table{width:100%;border-collapse:collapse;margin-top:10px}
+    th,td{border:1px solid #000;padding:6px;text-align:center}
+  </style>
+
+  <!-- ====== الهيدر ثابت ====== -->
+  <div class="header" id="pageHeader">
+    <div style="display:flex;align-items:center">
+      <button ="backBtn" class="backBtn" data-action="back">◀ رجوع</button>
+      <span id="headerTitle">طلبيه</span>
+    </div>
+    <div>
+      <button class="danger" data-action="deleteAll" id="deleteAllBtn" style="margin-left:6px;display:none;">حذف الكل</button>
+    </div>
+  </div>
+
+  <!-- ====== الصفحة الرئيسية ====== -->
+  <div class="page" id="home">
+    <div id="accounts"></div>
+    <button class="fab" data-action="openAccModal">+</button>
+  </div>
+
+  <!-- ====== صفحة الحساب ====== -->
+  <div class="page" id="account" style="display:none">
+    <div id="vouchers"></div>
+    <button class="fab" data-action="openVoucherModal">➕</button>
+  </div>
+
+  <!-- ====== مودال إضافة حساب ====== -->
+  <div class="modal" id="accModal">
+    <div class="box">
+      <div class="body">
+        <h3>إضافة حساب</h3>
+        <input id="accName" placeholder="اسم الحساب" style="width:100%;padding:8px">
+      </div>
+      <div class="footer">
+        <button class="primary" data-action="saveAcc">حفظ</button>
+        <button data-action="closeAccModal">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== مودال فاتورة ====== -->
+  <div class="modal" id="voucherModal">
+    <div class="box">
+      <div class="summary" id="summary">
+        <span>الأصناف: 0</span>
+        <span>الإجمالي: 0</span>
+      </div>
+      <div class="body">
+        <div id="rows"></div>
+      </div>
+      <div class="footer">
+        <button class="primary" data-action="addRow">➕ إضافة صنف</button>
+        <button class="primary" data-action="saveVoucher">💾 حفظ</button>
+        <button data-action="closeVoucherModal">❌ إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="hidden" id="hidden"></div>
+  `;
+
+  let data = JSON.parse(localStorage.getItem(rootId) || "[]");
+  let current = null;
+  const qs=id=>shadow.getElementById(id);
+  const save=()=>localStorage.setItem(rootId,JSON.stringify(data));
+
+  const showHome=()=>{qs("home").style.display="block"; qs("account").style.display="none"; qs("deleteAllBtn").style.display="none"; qs("headerTitle").innerText="طلبيه";};
+  const showAccount=()=>{
+    qs("home").style.display="none"; 
+    qs("account").style.display="block"; 
+    qs("deleteAllBtn").style.display="inline-block";
+  };
+  const modal=(id,v)=>qs(id).style.display=v?"flex":"none";
+
+  const renderAccounts=()=>{
+    const c=qs("accounts"); c.innerHTML="";
+    data.forEach(a=>{
+      c.innerHTML+=`
+        <div class="card">
+          <div>${a.name}<div>
+          <div>
+            <button class="primary" data-open="${a.id}">فتح</button>
+            <button class="danger" data-del-acc="${a.id}">حذف</button>
+          </div>
+        </div>`;
+    });
+  };
+
+  const renderVouchers=()=>{
+    const a=data.find(x=>x.id===current);
+    const c=qs("vouchers"); c.innerHTML="";
+    if(!a) return;
+    a.vouchers.forEach(v=>{
+      c.innerHTML+=`
+        <div class="voucher">
+          <span>فاتورة</span>
+          <div>
+            <button class="primary" data-download="${v.id}">تحميل</button>
+            <button class="danger" data-del-voucher="${v.id}">حذف</button>
+          </div>
+        </div>`;
+    });
+    qs("headerTitle").innerText = a.name; // اسم الحساب في الهيدر
+  };
+
+  const updateSummary=()=>{
+    const rows=[...qs("rows").children];
+    let count=0,total=0;
+    rows.forEach(r=>{
+      const q=Number(r.querySelector('[type=number]').value);
+      if(q>0){count++; total+=q;}
+    });
+    qs("summary").innerHTML=`<span>الأصناف: ${count}</span><span>الإجمالي: ${total}</span>`;
+  };
+
+  const addRow=()=>{
+    const r=document.createElement("div");
+    r.className="row";
+    r.innerHTML=`
+      <input placeholder="الصنف">
+      <input placeholder="الوحدة">
+      <input type="number" placeholder="الكمية">
+      <button data-action="removeRow">✖</button>`;
+    r.querySelectorAll("input").forEach(i=>i.oninput=updateSummary);
+    qs("rows").appendChild(r);
+    updateSummary();
+    r.querySelector("input").focus();
+  };
+
+  const makeImage=v=>{
+    const d=document.createElement("div");
+    d.innerHTML=`
+      <h2 style="text-align:center">طلبيه</h2>
+      <table>
+        <tr><th>#</th><th>الصنف</th><th>الوحدة</th><th>الكمية</th></tr>
+        ${v.items.map((i,n)=>`<tr><td>${n+1}</td><td>${i.item}</td><td>${i.unit}</td><td>${i.qty}</td></tr>`).join("")}
+      </table>`;
+    qs("hidden").innerHTML="";
+    qs("hidden").appendChild(d);
+    html2canvas(d,{scale:2}).then(c=>{
+      const a=document.createElement("a");
+      a.download="invoice.png";
+      a.href=c.toDataURL();
+      a.click();
+    });
+  };
+
+  shadow.addEventListener("click",e=>{
+    const t=e.target;
+
+    if(t.dataset.action==="openAccModal") modal("accModal",1);
+    if(t.dataset.action==="closeAccModal") modal("accModal",0);
+
+    if(t.dataset.action==="saveAcc"){
+      const n=qs("accName").value.trim();
+      if(!n) return alert("اكتب الاسم");
+      data.push({id:Date.now(),name:n,vouchers:[]});
+      save(); modal("accModal",0); renderAccounts();
+    }
+
+    if(t.dataset.open){
+      current=Number(t.dataset.open);
+      showAccount(); renderVouchers();
+    }
+
+    if(t.dataset.delAcc){
+      if(confirm("هل تريد حذف الحساب؟")){
+        data=data.filter(a=>a.id!=t.dataset.delAcc);
+        save(); renderAccounts();
+      }
+    }
+
+    if(t.dataset.action==="back"){
+      current=null; showHome();
+    }
+
+    if(t.dataset.action==="openVoucherModal"){
+      qs("rows").innerHTML=""; addRow(); modal("voucherModal",1);
+    }
+
+    if(t.dataset.action==="closeVoucherModal") modal("voucherModal",0);
+    if(t.dataset.action==="addRow") addRow();
+    if(t.dataset.action==="removeRow"){ t.parentElement.remove(); updateSummary(); }
+
+    if(t.dataset.action==="saveVoucher"){
+      const items=[];
+      [...qs("rows").children].forEach(r=>{
+        const v=[...r.querySelectorAll("input")].map(i=>i.value.trim());
+        if(v.every(Boolean)) items.push({item:v[0],unit:v[1],qty:v[2]});
+      });
+      if(!items.length) return alert("الفاتورة فاضية");
+      const a=data.find(x=>x.id===current);
+      a.vouchers.unshift({id:Date.now(),items});
+      save(); modal("voucherModal",0); renderVouchers();
+    }
+
+    if(t.dataset.delVoucher){
+      if(confirm("هل تريد حذف هذه الفاتورة؟")){
+        const a=data.find(x=>x.id===current);
+        a.vouchers=a.vouchers.filter(v=>v.id!=t.dataset.delVoucher);
+        save(); renderVouchers();
+      }
+    }
+
+    if(t.dataset.download){
+      const a=data.find(x=>x.id===current);
+      makeImage(a.vouchers.find(v=>v.id==t.dataset.download));
+    }
+
+    if(t.dataset.action==="deleteAll"){
+      if(confirm("هل تريد حذف جميع الفواتير؟")){
+        const a=data.find(x=>x.id===current);
+        a.vouchers=[];
+        save(); renderVouchers();
+      }
+    }
+  });
+
+  renderAccounts();
+}
+initMyApp("myApp_mainContainer");
+</script>
+        
+    </div>
+    <div class="page" id="page7">
+       
+    </div>
+         </div>
+        
+        
+        
+        
+        
+        
+    <div class="page" id="page9">
+        
+    </div>
+    <div class="page" id="page10"><!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>إدارة الديون</title>
+<style>body{margin:0}</style>
+</head>
+
+<body>
+
+<iframe id="appFrame" style="width:100%;height:100vh;border:none;"></iframe>
+
+<script>
+const iframe=document.getElementById("appFrame");
+const doc=iframe.contentDocument;
+
+doc.open();
+doc.write(`
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Cairo&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"><\/script>
+<style>
+*{box-sizing:border-box;font-family:Cairo}
+body{margin:0;background:#f2f2f2}
+
+.header{position:fixed;top:0;width:100%;background:#0a56a3;color:#fff;padding:22px;z-index:0;display:flex;justify-content:space-between;align-items:center}
+.header button{background:#fff;color:#0a56a3;border:none;border-radius:6px;padding:0px 0px;font-weight:bold;cursor:pointer}
+
+.bar{position:fixed;top:56px;width:100%;background:#fff;padding:0px;display:none;gap:0px;z-index:9}
+.bar input{flex:1;padding:8px}
+
+.list{padding:120px 10px 120px}
+
+.card{background:#fff;padding:14px;border-radius:10px;margin-bottom:10px;border-right:6px solid #0a56a3}
+.card.on{border-color:#c00}
+.card.for{border-color:#0a8}
+
+button{padding:10px;border:none;border-radius:8px;background:#0a56a3;color:#fff;font-weight:bold;cursor:pointer}
+.danger{background:#c00}
+.shareBtn{background:#0a8}
+
+.fab{position:fixed;bottom:20px;right:20px;width:56px;height:56px;border-radius:50%;background:#f5a000;color:#fff;font-size:32px;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:11}
+
+/* النوافذ */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;z-index:999999;pointer-events:auto}
+.box{background:#fff;padding:16px;width:90%;border-radius:10px;position:relative;z-index:100}
+
+input,select,textarea{width:100%;padding:10px;margin-top:18px}
+
+/* السند */
+.receipt{position:fixed;left:-9999px;width:320px;background:#fff;padding:10px;border:2px solid #000;border-radius:0px;box-shadow:90 90 1px rgba(0,0,90,0.2);text-align:right;color:#c00;font-family:Cairo}
+.receipt h2{text-align:center;color:#0a56a3;margin:0 0 1px}
+.receipt hr{border:1px dashed #0a56a30;margin:0px 0}
+.receipt p{margin:0px 0}
+.receipt .stamp{position:absolute;top:20px;left:20px;color:#c00;font-weight:bold;font-size:20px;transform:rotate(-1deg);opacity:.6}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+ <div style="display:flex;gap:8px">
+  <button id="backBtn" onclick="goBack()" style="display:none">⬅️</button>
+  <span id="title">الصناديق</span>
+ </div>
+ <div style="display:flex;gap:6px">
+  <button onclick="toggleBoxSearch()">🔍 صندوق</button>
+  <button onclick="toggleAccSearch()">🔎 حساب</button>
+ </div>
+</div>
+
+<div class="bar" id="bar"><input id="searchInput"></div>
+<div class="list" id="list"></div>
+<div class="fab" onclick="openModal()">+</div>
+
+<div class="modal" id="modal">
+ <div class="box">
+  <input id="i1">
+  <input id="i2" style="display:none">
+  <select id="i3" style="display:none">
+   <option value="on">عليه</option>
+   <option value="for">له</option>
+  </select>
+  <textarea id="i4" style="display:none" placeholder="ملاحظة"></textarea>
+  <button onclick="save()">حفظ</button>
+  <button onclick="closeModal()">إلغاء</button>
+ </div>
+</div>
+
+<div id="receipt" class="receipt"></div>
+
+<script>
+let state={view:"boxes",box:null,acc:null,boxes:JSON.parse(localStorage.getItem("boxes")||"[]")};
+let boxSearch="",accSearch="",showBoxSearch=false,showAccSearch=false;
+
+const searchInput=document.getElementById("searchInput");
+searchInput.addEventListener("input", function(){
+ const val=this.value.toLowerCase();
+ if(state.view==="boxes") boxSearch=val;
+ if(state.view==="accounts") accSearch=val;
+ render();
+});
+
+function saveAll(){localStorage.setItem("boxes",JSON.stringify(state.boxes));}
+function confirmDelete(fn){if(confirm("تأكيد الحذف؟")&&confirm("هل أنت متأكد؟")&&confirm("آخر تنبيه!")){fn();saveAll();render();}}
+
+// تحويل الرقم إلى نص عربي
+function numberToArabicText(num) {
+  if (isNaN(num)) return '';
+
+  const ones = ["","واحد","اثنان","ثلاثة","أربعة","خمسة","ستة","سبعة","ثمانية","تسعة"];
+  const teens = ["عشرة","أحد عشر","اثنا عشر","ثلاثة عشر","أربعة عشر","خمسة عشر","ستة عشر","سبعة عشر","ثمانية عشر","تسعة عشر"];
+  const tens = ["","","عشرون","ثلاثون","أربعون","خمسون","ستون","سبعون","ثمانون","تسعون"];
+  const hundreds = ["","مئة","مئتان","ثلاثمئة","أربعمئة","خمسمئة","ستمئة","سبعمئة","ثمانمئة","تسعمئة"];
+  const scales = ["","ألف","مليون","مليار"];
+
+  function threeDigitsToText(n) {
+    let str = '';
+    const h = Math.floor(n/100);
+    const rem = n % 100;
+
+    if(h > 0) str += hundreds[h];
+
+    if(rem > 0){
+      if(str) str += ' و ';
+      if(rem < 10) str += ones[rem];
+      else if(rem < 20) str += teens[rem-10];
+      else {
+        const t = Math.floor(rem/10);
+        const o = rem % 10;
+        if(o > 0) str += ones[o] + ' و ' + tens[t];
+        else str += tens[t];
+      }
+    }
+    return str;
+  }
+
+  let integerPart = Math.floor(num);
+  let fractionPart = Math.round((num - integerPart) * 100);
+
+  if(integerPart === 0) var text = "صفر";
+  else var text = "";
+
+  let groupIndex = 0;
+  while(integerPart > 0){
+    const group = integerPart % 1000;
+    if(group > 0){
+      const groupText = threeDigitsToText(group);
+      const scale = scales[groupIndex];
+      if(text) text = groupText + (scale ? ' ' + scale : '') + ' و ' + text;
+      else text = groupText + (scale ? ' ' + scale : '');
+    }
+    integerPart = Math.floor(integerPart / 1000);
+    groupIndex++;
+  }
+
+  if(fractionPart > 0) text += " و " + fractionPart + " هللة";
+  text += " ريال";
+
+  return text;
+}
+
+function calcBoxTotal(box){let on=0,forr=0;box.accounts.forEach(a=>a.debts.forEach(d=>d.type==="on"?on+=d.amount:forr+=d.amount));return{on,forr,balance:forr-on};}
+
+function toggleBoxSearch(){showBoxSearch=!showBoxSearch;showAccSearch=false;bar.style.display=showBoxSearch?"flex":"none";searchInput.value=boxSearch;searchInput.placeholder="بحث باسم الصندوق";render();}
+function toggleAccSearch(){showAccSearch=!showAccSearch;showBoxSearch=false;bar.style.display=showAccSearch?"flex":"none";searchInput.value=accSearch;searchInput.placeholder="بحث باسم الحساب";render();}
+function goBack(){state.view=state.view==="debts"?"accounts":"boxes";render();}
+
+function openModal(){
+ modal.style.display="flex";
+ i1.value=i2.value=i4.value="";
+ i2.style.display=i3.style.display=i4.style.display="none";
+ if(state.view==="boxes"){i1.placeholder="اسم الصندوق";}
+ else if(state.view==="accounts"){i1.placeholder="اسم الحساب";i2.placeholder="رقم";i2.style.display="block";}
+ else{i1.placeholder="المبلغ";i1.type="number"; i3.style.display=i4.style.display="block";}
+}
+function closeModal(){modal.style.display="none";}
+
+function save(){
+ if(state.view==="boxes") state.boxes.unshift({name:i1.value,accounts:[]});
+ else if(state.view==="accounts") state.boxes[state.box].accounts.unshift({name:i1.value,num:i2.value,debts:[]});
+ else state.boxes[state.box].accounts[state.acc].debts.unshift({amount:+i1.value,type:i3.value,note:i4.value,id:Date.now()});
+ saveAll();closeModal();render();
+}
+
+function render(){
+ backBtn.style.display=state.view==="boxes"?"none":"inline-block";
+ title.innerText=state.view==="boxes"?"الصناديق":state.view==="accounts"?state.boxes[state.box].name:state.boxes[state.box].accounts[state.acc].name;
+
+ list.innerHTML=
+ state.view==="boxes"?state.boxes.filter(b=>b.name.toLowerCase().includes(boxSearch)).map((b,i)=>{let t=calcBoxTotal(b);return\`<div class="card"><b>\${b.name}</b><br>عليه:\${t.on} | له:\${t.forr}<br>الصافي:<b style="color:\${t.balance<0?'#c00':'#0a8'}">\${t.balance}</b><br><br><button onclick="openBox(\${i})">فتح</button><button class="danger" onclick="confirmDelete(()=>delBox(\${i}))">حذف</button></div>\`}).join("")
+ :state.view==="accounts"?state.boxes[state.box].accounts.filter(a=>a.name.toLowerCase().includes(accSearch)).map((a,i)=>\`<div class="card"><b>\${a.name}</b><br>رقم:\${a.num}<br><br><button onclick="openAcc(\${i})">فتح</button><button class="danger" onclick="confirmDelete(()=>delAcc(\${i}))">حذف</button></div>\`).join("")
+ :state.boxes[state.box].accounts[state.acc].debts.map((d,i)=>\`<div class="card \${d.type}"><b>\${d.type==="on"?"عليه":"له"}:</b> \${d.amount}<br><small>\${d.note||""}</small><br><br><button class="shareBtn" onclick="shareReceipt(\${i})">📤 مشاركة</button><button onclick="download(\${i})">⬇️ تحميل</button><button class="danger" onclick="confirmDelete(()=>delDebt(\${i}))">حذف</button></div>\`).join("");
+}
+
+function openBox(i){state.box=i;state.view="accounts";render();}
+function openAcc(i){state.acc=i;state.view="debts";render();}
+function delBox(i){state.boxes.splice(i,1);}
+function delAcc(i){state.boxes[state.box].accounts.splice(i,1);}
+function delDebt(i){state.boxes[state.box].accounts[state.acc].debts.splice(i,1);}
+
+ function createReceipt(i){
+ let b=state.boxes[state.box], a=b.accounts[state.acc], d=a.debts[i];
+ let stampText = d.type === "on" ? "يرجى التسديد" : "تم السداد";
+ receipt.innerHTML=\`
+ <div>
+   <div class="stamp">\${stampText}</div>
+   <h2>سند مالي</h2>
+   <h1>
+   <p><b>الصندوق:</b> \${b.name}</h>
+   <p><b>الحساب:</b> \${a.name}</p>
+   <p><b>المبلغ:</b> \${d.amount} (\${numberToArabicText(d.amount)})</p>
+   <p><b>النوع:</b> \${d.type==="on"?"عليه":"له"}</p>
+   <p><b>ملاحظة:</b> \${d.note||"-"}</p>
+   <p style="text-align:center;font-size:14px;color:#fff;">شكراً لاستخدامك النظام</p>
+ </div>\`;
+}
+
+
+// مشاركة أو تحميل السند
+function shareReceipt(i){
+ createReceipt(i);
+ html2canvas(receipt).then(canvas => {
+   canvas.toBlob(blob => {
+       const file = new File([blob],"سند.png",{type:"image/png"});
+       if(navigator.share){
+           navigator.share({files:[file]}).catch(e=>{
+               let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="سند.png";a.click();
+           });
+       }else{
+           let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="سند.png";a.click();
+       }
+   });
+ });
+}
+
+function download(i){createReceipt(i); html2canvas(receipt).then(c=>{let a=document.createElement("a");a.href=c.toDataURL();a.download="سند.png";a.click();});}
+
+render();
+<\/script>
+
+</body>
+</html>
+`);
+doc.close();
+</script>
+
+</body>
+</html>
+        
+    </div>
+        
+    <div class="page" id="page11"><div id="myFullAppRoot"></div>
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<script>
+function initMyApp(rootId){
+  const root = document.getElementById(rootId);
+  const shadow = root.attachShadow({mode:"open"});
+
+  shadow.innerHTML = `
+  <style>
+    *{box-sizing:border-box;font-family:Arial,sans-serif;margin:0;padding:0;}
+    .myApp_header{position:sticky;top:0;background:#000;color:#fff;padding:12px;display:flex;justify-content:space-between;align-items:center;z-index:200;}
+    .myApp_searchBox{display:none;background:#fff;border-radius:6px;overflow:hidden;}
+    .myApp_searchBox input{border:none;padding:6px;width:200px;outline:none;}
+    .myApp_accHeader{position:sticky;top:0;background:#ffb400;color:#fff;padding:12px;font-weight:bold;text-align:center;font-size:18px;z-index:30;display:none;}
+    .myApp_page{padding:12px;max-width:1000px;margin:0 auto;}
+    .myApp_card{background:#fff;border-radius:6px;padding:12px;margin:10px 0;display:flex;justify-content:space-between;align-items:center;box-shadow:0 10px 60px rgba(0,80,90,0.1);}
+    .myApp_btn{padding:6px 10px;border:none;border-radius:6px;cursor:pointer;}
+    .myApp_btn.primary{background:#007f;color:#fff;}
+    .myApp_btn.danger{background:#e53e3e;color:#fff;}
+    .myApp_fab{position:fixed;bottom:22px;right:22px;width:60px;height:60px;border-radius:50%;background:#007f;color:#fff;font-size:28px;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:1000;}
+    .myApp_modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.4);align-items:center;justify-content:center;z-index:2000;border-left:6px solid #007f;border-right:6px solid #ffb400;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,0.5);}
+    .myApp_modal .myApp_modalContent{background:#fff;padding:16px;border-radius:10px;width:100%;max-width:600px;display:flex;flex-direction:column;overflow:auto;position:relative;border:3px solid #007f;box-shadow:0 6px 20px rgba(0,0,0,0.2);}
+    .myApp_voucherList{margin-top:12px;}
+    .myApp_voucherItem{background:#fff8e1;padding:12px;border-radius:10px;margin:8px 0;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 10px rgba(0,0,0,0.05);}
+    .myApp_hiddenHolder{position:absolute;left:-99px;top:0;width:1px;height:1px;overflow:hidden;}
+    .myApp_designedVoucher{width:800px;padding:24px;background:#fff;border:6px solid #007f;border-radius:12px;color:#111;box-shadow:0 6px 20px rgba(0,0,0,0.3);}
+    .myApp_designedVoucher h2{text-align:center;color:#007f;}
+    .myApp_designedVoucher .voucher-date{font-size:18px;font-weight:bold;color:#e53e3e;margin-bottom:10px;text-align:center;}
+    table{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px;}
+    table td,table th{border:1px solid #000;padding:6px;text-align:center;}
+    table th{background:#f3f3f3;}
+    .total-cell{color:#007a00;font-weight:bold;}
+    .add-row-btn{position:sticky;bottom:0;background:#007f;color:#fff;font-size:18px;border:none;width:100%;padding:10px;border-radius:0px;cursor:pointer;}
+    .share-btn{background:#009688;color:#fff;border:none;border-radius:6px;padding:6px 10px;cursor:pointer;}
+    input,select{padding:6px;margin:4px 0;width:100%;}
+  #myApp_closeAccBtn {
+  position: fixed;       /* يبقى ثابت على الشاشة مهما تمرّرت */
+  top: 12px;             /* المسافة من الأعلى */
+  left: 12px;            /* المسافة من اليسار (أو استخدم right:12px; للجهة اليمنى) */
+  z-index: 9999;         /* فوق كل العناصر الأخرى */
+  padding: 10px 16px;
+  background-color: #007f; 
+  color: #fff;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3); /* ظل خفيف يعطي شكل أفضل */
+}
+  </style>
+
+  <!-- الهيكل -->
+  <div class="myApp_header" id="mainHeader">
+    <span>تمتير ومقاسات</span>
+    <div style="display:flex;gap:9px;align-items:center;">
+      <button class="myApp_btn" id="searchToggleBtn">🔍</button>
+      <div class="myApp_searchBox" id="searchBox">
+        <input id="searchInput" placeholder="بحث باسم الحساب...">
+      </div>
+    </div>
+  </div>
+
+  <div class="myApp_page" id="myApp_homePage">
+    <div id="myApp_accountsContainer"></div>
+    <button class="myApp_fab" title="إضافة حساب">+</button>
+  </div>
+
+  <div class="myApp_page" id="myApp_accountPage" style="display:none;">
+    <div class="myApp_accHeader" id="accHeader">اسم الحساب</div>
+    <button class="myApp_btn" id="myApp_closeAccBtn">◀ رجوع</button>
+    <div class="myApp_voucherList" id="myApp_voucherList"></div>
+    <button class="myApp_fab" id="myApp_addVoucherBtn" title="إضافة فاتورة">➕</button>
+  </div>
+
+  <!-- نافذة الفاتورة الجديدة -->
+  <div class="myApp_modal" id="myApp_voucherModal">
+    <div class="myApp_modalContent">
+      <h3 style="text-align:center;margin-bottom:10px;">إنشاء فاتورة</h3>
+      <table id="voucherTable" style="width:100%;margin-bottom:10px;">
+        <thead>
+          <tr>
+            <th>البيان</th>
+            <th>الطول</th>
+            <th>العرض</th>
+            <th>سعر المتر</th>
+            <th>الإجمالي</th>
+          </tr>
+        </thead>
+        <tbody id="voucherRows"></tbody>
+      </table>
+      <button class="add-row-btn" id="addRowBtn">➕ إضافة صنف</button>
+      <div style="margin-top:0px; display:flex; gap:6px;">
+        <label style="flex:1;">العدد<input type="number" id="voucherCount" value="1"></label>
+        <label style="flex:2;">ملاحظات<input type="text" id="voucherNotes" placeholder="ملاحظات"></label>
+      </div>
+      <div style="margin-top:10px;"><label><input type="checkbox" id="lessThanMeter"> أقل من المتر يساوي متر؟</label></div>
+      <div id="voucherSummary" style="margin-top:10px; color:orange; font-weight:bold;"></div>
+      <div style="display:flex; gap:6px; margin-top:2px;">
+        <button class="myApp_btn" style="background:#ccc; flex:1;" id="myApp_cancelVoucherBtn">إلغاء</button>
+        <button class="myApp_btn primary" style="flex:1;" id="myApp_saveVoucherBtn">حفظ</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="myApp_modal" id="myApp_accModal">
+    <div class="myApp_modalContent">
+      <h3>إضافة حساب</h3>
+      <input id="myApp_accName" placeholder="اسم الحساب">
+      <input id="myApp_accWork" placeholder="اسم العمل">
+      <input id="myApp_length" type="number" placeholder="الطول" style="width:48%; display:inline-block;">
+      <input id="myApp_width" type="number" placeholder="العرض" style="width:48%; display:inline-block;">
+      <select id="myApp_unit" style="width:100%; margin-top:6px;">
+        <option value="m">متر</option>
+        <option value="cm">صنتيمتر</option>
+      </select>
+      <div style="display:flex; gap:6px; margin-top:6px;">
+        <button class="myApp_btn primary" id="myApp_saveAccBtn">حفظ</button>
+        <button class="myApp_btn" id="myApp_cancelAccBtn">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="myApp_hiddenHolder" id="myApp_hiddenHolder"></div>
+  `;
+
+  (function(shadowRoot){
+    let accounts = JSON.parse(localStorage.getItem(rootId+"_accounts")||"[]");
+    let currentAccountId = null;
+
+    const saveData = ()=> localStorage.setItem(rootId+"_accounts", JSON.stringify(accounts));
+    const showPage = pageId => { shadowRoot.querySelectorAll(".myApp_page").forEach(p=>p.style.display="none"); shadowRoot.getElementById(pageId).style.display="block"; }
+    const showModal = id => shadowRoot.getElementById(id).style.display="flex";
+    const hideModal = id => shadowRoot.getElementById(id).style.display="none";
+    const mainHeader = shadowRoot.getElementById("mainHeader");
+    const accHeader = shadowRoot.getElementById("accHeader");
+
+    const renderAccounts = ()=>{
+  const cont = shadowRoot.getElementById("myApp_accountsContainer");
+  cont.innerHTML="";
+  const searchValue = shadowRoot.getElementById("searchInput").value.trim();
+
+  // ترتيب الحسابات تنازليًا حسب الـ id (وقت الحفظ)
+  const sortedAccounts = accounts
+    .filter(acc=>!searchValue || acc.name.includes(searchValue))
+    .sort((a,b)=>b.id - a.id); // الأحدث في الأعلى
+
+  sortedAccounts.forEach(acc=>{
+    const el = document.createElement("div");
+    el.className="myApp_card";
+    el.innerHTML=`<div>${acc.name} — ${acc.work || ""}</div>
+      <div style="display:flex; gap:4px;">
+        <button class="myApp_btn primary" data-id="${acc.id}" data-action="open">فتح</button>
+        <button class="myApp_btn danger" data-id="${acc.id}" data-action="delete">حذف</button>
+      </div>`;
+    cont.appendChild(el);
+  });
+}
+    const openAccount = id => { currentAccountId=id; const acc=accounts.find(a=>a.id===id); if(!acc) return; showPage("myApp_accountPage"); mainHeader.style.display="none"; accHeader.style.display="block"; accHeader.textContent=acc.name; renderVouchers(); }
+    const closeAccount = ()=>{ currentAccountId=null; showPage("myApp_homePage"); mainHeader.style.display="flex"; accHeader.style.display="none"; renderAccounts(); }
+
+    const createAccount = ()=>{
+      const name = shadowRoot.getElementById("myApp_accName").value.trim();
+      const work = shadowRoot.getElementById("myApp_accWork").value.trim();
+      let length = parseFloat(shadowRoot.getElementById("myApp_length").value);
+      let width = parseFloat(shadowRoot.getElementById("myApp_width").value);
+      const unit = shadowRoot.getElementById("myApp_unit").value;
+      if(!name) return alert("أدخل اسم الحساب");
+      if(unit==="cm"){ length/=100; width/=100; }
+      const acc = {id:Date.now(), name, work, length, width, unit, vouchers:[]};
+      accounts.push(acc); saveData(); renderAccounts(); hideModal("myApp_accModal");
+    }
+
+    // إضافة صف جديد داخل جدول الفاتورة
+    const addVoucherRow = () => {
+      const tbody = shadowRoot.getElementById("voucherRows");
+      const row = document.createElement("tr");
+      row.innerHTML = `
+        <td><input placeholder="البيان" style="width:100%; padding:6px;"></td>
+        <td><input type="number" placeholder="الطول" style="width:100%; padding:6px;"></td>
+        <td><input type="number" placeholder="العرض" style="width:100%; padding:6px;"></td>
+        <td><input type="number" placeholder="سعر المتر" style="width:100%; padding:6px;"></td>
+        <td><input type="text" placeholder="الإجمالي" style="width:100%; padding:6px;" readonly></td>
+      `;
+      tbody.appendChild(row);
+
+      const [itemInput, lengthInput, widthInput, priceInput, totalInput] = row.querySelectorAll("input");
+      function updateTotal() {
+        let len = parseFloat(lengthInput.value)||0;
+        let wid = parseFloat(widthInput.value)||0;
+        const price = parseFloat(priceInput.value)||0;
+        if(shadowRoot.getElementById("lessThanMeter").checked && len*wid < 1) len = wid = 1;
+        totalInput.value = (len*wid*price).toFixed(2);
+        updateVoucherSummary();
+      }
+      lengthInput.addEventListener("input", updateTotal);
+      widthInput.addEventListener("input", updateTotal);
+      priceInput.addEventListener("input", updateTotal);
+    }
+
+    const updateVoucherSummary = () => {
+      const rows = shadowRoot.querySelectorAll("#voucherRows tr");
+      let totalMeters = 0, totalPrice = 0, totalPricePerMeter = 0;
+      rows.forEach(r=>{
+        const [itemInput,lengthInput,widthInput,priceInput,totalInput] = r.querySelectorAll("input");
+        let len = parseFloat(lengthInput.value)||0;
+        let wid = parseFloat(widthInput.value)||0;
+        const price = parseFloat(priceInput.value)||0;
+        if(shadowRoot.getElementById("lessThanMeter").checked && len*wid < 1) len = wid = 1;
+        totalMeters += len*wid;
+        totalPrice += len*wid*price;
+        totalPricePerMeter += price;
+      });
+      shadowRoot.getElementById("voucherSummary").innerHTML =
+        `عدد الأمتار: ${totalMeters.toFixed(2)} | إجمالي الفاتورة: ${totalPrice.toFixed(2)} ر.ي<br>
+         إجمالي سعر المتر: ${totalPricePerMeter.toFixed(2)} ر.ي`;
+    }
+
+    const renderVouchers = ()=>{
+      const acc = accounts.find(a=>a.id===currentAccountId);
+      const list = shadowRoot.getElementById("myApp_voucherList");
+      list.innerHTML="";
+      if(!acc) return;
+      acc.vouchers.forEach(v=>{
+        const total = v.items.reduce((s,i)=>s+i.total,0);
+        const item = document.createElement("div");
+        item.className="myApp_voucherItem";
+        const savedDate = new Date(v.savedAt).toLocaleString("ar-EG");
+        item.innerHTML=`
+          <div>
+            <div style="font-size:12px;color:#555;margin-bottom:4px;">تم الحفظ: ${savedDate}</div>
+            فاتورة - الإجمالي ${total.toFixed(2)} ر.ي
+            <div style="display:flex; gap:6px;">
+              <button class="myApp_btn primary" data-id="${v.id}" data-action="download">تحميل</button>
+              <button class="share-btn" data-id="${v.id}" data-action="share">مشاركة</button>
+              <button class="myApp_btn danger" data-id="${v.id}" data-action="deleteVoucher">حذف</button>
+            </div>
+          </div>`;
+        list.appendChild(item);
+      });
+    }
+
+    const generateVoucherCanvas = (v, cb)=>{
+      const acc = accounts.find(a=>a.id===currentAccountId);
+      const dv = document.createElement("div");
+      dv.className = "myApp_designedVoucher";
+      const today = new Date().toLocaleDateString("ar-EG");
+
+      let rows = "";
+      let totalPricePerMeter = 0;
+
+      v.items.forEach(i=>{
+        rows += `
+          <tr>
+            <td>${i.item}</td>
+            <td>${i.length}</td>
+            <td>${i.width}</td>
+            <td>${i.price}</td>
+            <td>${i.total.toFixed(2)}</td>
+          </tr>`;
+        totalPricePerMeter += i.price;
+      });
+
+      const total = v.items.reduce((s,i)=>s+i.total,0);
+      const totalMeters = v.items.reduce((s,i)=>s+(i.length*i.width),0);
+
+      dv.innerHTML = `
+        <h2>مقاسات</h2>
+
+        <div style="text-align:center;margin-bottom:6px;">
+          اسم الحساب: <b>${acc.name}</b>
+        </div>
+
+        <div style="text-align:center;font-size:12px;color:#555;margin-bottom:6px;">
+          تم الحفظ: ${new Date(v.savedAt).toLocaleString("ar-EG")}
+        </div>
+
+        <div style="display:flex;justify-content:space-between;font-size:14px;margin-bottom:8px;">
+          <span>التاريخ: ${today}</span>
+          <span>العدد: <b>${v.count || 1}</b></span>
+        </div>
+
+       ${v.notes ? `
+          <div style="
+            border:1px dashed #ccc;
+            padding:6px;
+            margin-bottom:8px;
+            font-size:14px;
+            background:#fafafa">
+            <b>ملاحظة:</b> ${v.notes}
+          </div>` : ``}
+
+        <table>
+          <tr>
+            <th>البيان</th>
+            <th>الطول</th>
+            <th>العرض</th>
+            <th>سعر المتر</th>
+            <th>الإجمالي</th>
+          </tr>
+          ${rows}
+          <tr>
+            <th colspan="4">الإجمالي</th>
+            <th>${total.toFixed(2)}</th>
+          </tr>
+        </table>
+
+        <div style="
+          margin-top:10px;
+          font-weight:bold;
+          color:#e67e22;
+          text-align:center">
+          عدد الأمتار: ${totalMeters.toFixed(2)}
+          | إجمالي سعر المتر: ${totalPricePerMeter.toFixed(2)} ر.ي
+        </div>
+      `;
+
+      const holder = shadowRoot.getElementById("myApp_hiddenHolder");
+      holder.innerHTML = "";
+      holder.appendChild(dv);
+
+      html2canvas(dv,{scale:2}).then(canvas=>cb(canvas));
+    }
+
+    const downloadVoucher = v=>{
+      generateVoucherCanvas(v,canvas=>{
+        const link=document.createElement("a");
+        link.download=`Invoice_${v.id}.png`;
+        link.href=canvas.toDataURL("image/png");
+        link.click();
+      });
+    }
+
+    const shareVoucher = v=>{
+      generateVoucherCanvas(v,canvas=>{
+        canvas.toBlob(blob=>{
+          const file=new File([blob],`Invoice_${v.id}.png`,{type:"image/png"});
+          if(navigator.share){
+            navigator.share({title:"فاتورة", files:[file]}).catch(()=>alert("تم إلغاء المشاركة"));
+          } else { alert("المشاركة غير مدعومة"); }
+        });
+      });
+    }
+
+    // --- أحداث الأزرار ---
+    shadowRoot.querySelector(".myApp_fab").addEventListener("click",()=>showModal("myApp_accModal"));
+    shadowRoot.getElementById("myApp_saveAccBtn").addEventListener("click", createAccount);
+    shadowRoot.getElementById("myApp_cancelAccBtn").addEventListener("click", ()=>hideModal("myApp_accModal"));
+
+    shadowRoot.getElementById("myApp_addVoucherBtn").addEventListener("click", ()=>{
+      shadowRoot.getElementById("voucherRows").innerHTML="";
+      addVoucherRow();
+      shadowRoot.getElementById("voucherCount").value=1;
+      shadowRoot.getElementById("voucherNotes").value="";
+      shadowRoot.getElementById("lessThanMeter").checked=false;
+      shadowRoot.getElementById("voucherSummary").innerHTML="";
+      showModal("myApp_voucherModal");
+    });
+
+    shadowRoot.getElementById("addRowBtn").addEventListener("click", addVoucherRow);
+    shadowRoot.getElementById("myApp_cancelVoucherBtn").addEventListener("click", ()=>hideModal("myApp_voucherModal"));
+
+    shadowRoot.getElementById("myApp_saveVoucherBtn").addEventListener("click", ()=>{
+      const acc = accounts.find(a=>a.id===currentAccountId);
+      if(!acc) return alert("لم يتم اختيار الحساب");
+
+      const rows = shadowRoot.querySelectorAll("#voucherRows tr");
+      const items = [];
+      rows.forEach(r=>{
+        const [itemInput,lengthInput,widthInput,priceInput,totalInput] = r.querySelectorAll("input");
+        let len = parseFloat(lengthInput.value)||0;
+        let wid = parseFloat(widthInput.value)||0;
+        const price = parseFloat(priceInput.value)||0;
+        if(shadowRoot.getElementById("lessThanMeter").checked && len*wid<1) len=wid=1;
+        const total = len*wid*price;
+        if(itemInput.value && len && wid && price) items.push({item:itemInput.value,length:len,width:wid,price,total});
+      });
+      if(!items.length) return alert("أضف على الأقل صنف واحد");
+
+      acc.vouchers.unshift({
+        id:Date.now(),
+        items,
+        count:parseInt(shadowRoot.getElementById("voucherCount").value)||1,
+        notes:shadowRoot.getElementById("voucherNotes").value||"",
+        lessThanMeter:shadowRoot.getElementById("lessThanMeter").checked,
+        savedAt: new Date().toISOString() // ← إضافة وقت حفظ الفاتورة
+      });
+      saveData();
+      hideModal("myApp_voucherModal");
+      renderVouchers();
+    });
+
+    shadowRoot.getElementById("myApp_closeAccBtn").addEventListener("click", closeAccount);
+
+    shadowRoot.getElementById("searchToggleBtn").addEventListener("click", ()=>{
+      const box = shadowRoot.getElementById("searchBox");
+      box.style.display = box.style.display==="none"||!box.style.display ? "block" : "none";
+    });
+    shadowRoot.getElementById("searchInput").addEventListener("input", renderAccounts);
+
+    shadowRoot.addEventListener("click", e=>{
+      const t = e.target, a = t.dataset.action, id = t.dataset.id;
+      if(!a) return;
+      if(a==="open") openAccount(Number(id));
+      else if(a==="delete"){ if(confirm("حذف الحساب؟")){ accounts=accounts.filter(x=>x.id!=id); saveData(); renderAccounts(); } }
+      else if(a==="deleteVoucher"){ const acc=accounts.find(a=>a.id===currentAccountId); if(acc && confirm("حذف الفاتورة؟")){ acc.vouchers=acc.vouchers.filter(v=>v.id!=id); saveData(); renderVouchers(); } }
+      else if(a==="download"){ const acc=accounts.find(a=>a.id===currentAccountId); if(acc){ const v=acc.vouchers.find(v=>v.id==id); if(v) downloadVoucher(v); } }
+      else if(a==="share"){ const acc=accounts.find(a=>a.id===currentAccountId); if(acc){ const v=acc.vouchers.find(v=>v.id==id); if(v) shareVoucher(v); } }
+    });
+
+    renderAccounts();
+  })(shadow);
+}
+
+initMyApp("myFullAppRoot");
+</script>
+    
+    </div>
+        
+    <div class="page" id="page8"><div id="myAppRoot">
+
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<script>
+(async function(){
+  const root = document.getElementById('myAppRoot');
+  const shadow = root.attachShadow({mode:'open'});
+
+  shadow.innerHTML = `
+    <style>
+      * { box-sizing:border-box; font-family:Arial,sans-serif; }
+      .myApp_header {position:sticky; top:0; background:#007f; color:#0ff; padding:12px; font-weight:bold; text-align:center; z-index:100; display:flex; justify-content:space-between; align-items:center;}
+      .myApp_page {padding:12px; max-width:900px; margin:0 auto;}
+      .myApp_card {background:#fff; border-radius:10px; padding:14px; margin:10px 0; box-shadow:0 6px 18px rgba(20,20,30,0.06); display:flex; justify-content:space-between; align-items:center;}
+      .myApp_btn{padding:6px 12px; border:none; border-radius:6px; cursor:pointer;}
+      .myApp_btn.primary{background:#007f; color:#fff;}
+      .myApp_btn.danger{background:#e53e3e; color:#fff;}
+      .myApp_fab{position:fixed; bottom:20px; right:22px; width:60px; height:60px; border-radius:50%; background:#007f; color:#fff; font-size:28px; display:flex; align-items:center; justify-content:center; cursor:pointer; z-index:1000;}
+      .myApp_modal{display:none; position:fixed; inset:0; background:rgba(0,0,0,0.4); display:flex; align-items:center; justify-content:center; z-index:2000;}
+      .myApp_modal .myApp_modalContent{background:#fff; padding:16px; border-radius:10px; width:320px; text-align:center;}
+      .myApp_voucherList{margin-top:12px;}
+      .myApp_voucherItem{background:#fefefe; padding:12px; border-radius:10px; margin:8px 0; display:flex; justify-content:space-between; align-items:center; box-shadow:0 4px 10px rgba(0,0,0,0.05);}
+      .myApp_hiddenHolder{position:absolute; left:-9999px; top:0; width:1px; height:1px; overflow:hidden;}
+      .myApp_designedVoucher{width:800px; padding:24px; background:#fff; border:10px solid #f3e5b6; border-radius:12px; color:#111; font-family:Arial,sans-serif; position:relative;}
+      .myApp_floatingVoucherBtn {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        background: #f7b03b;
+        color: #111;
+        border-radius: 50px;
+        padding: 12px 20px;
+        font-size: 16px;
+        cursor: pointer;
+        box-shadow: 0 4px 10px rgba(0,0,90,0.2);
+        z-index: 9999;
+        transition: 0.3s ease;
+      }
+      .myApp_floatingVoucherBtn:hover { transform: scale(1.05); }
+      .myApp_settingsBtn { background:#0ff; color:#007f; border-radius:6px; padding:4px 8px; cursor:pointer; }
+    
+    .myApp_footerBar {
+  position: sticky;
+  bottom: 70;
+  left: 80;
+  right: 0;
+  background: #007fff;
+  color: #fff;
+  padding: 0px 0px;
+  font-size: 10px;
+  font-weight: bold;
+  display: flex;
+  justify-content: space-between;
+  border-radius: 8px 8px 0 0;
+  box-shadow: 0 -3px 0px rgba(0,0,0,0.15);
+  z-index: 100;
+}
+  /* إخفاء الهيدر الأزرق عند الدخول للحساب */
+.myApp_hideHeader{display:none!important;}
+
+/* هيدر الحساب الأصفر */
+.myApp_accountHeader{
+  position:sticky;
+  top:0;
+  background:#f7b03b;
+  color:#111;
+  padding:10px 12px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-weight:bold;
+  z-index:150;
+  border-radius:0 0 10px 10px;
+}
+    </style>
+
+    <div class="myApp_header">
+      <span>ادارة الديون</span>
+      <button class="myApp_settingsBtn" id="myApp_settingsBtn">⚙ إعدادات الشعار</button>
+    </div>
+
+    <div class="myApp_page" id="myApp_homePage">
+      <div id="myApp_accountsContainer"></div>
+      <button class="myApp_fab" title="إضافة حساب">+</button>
+    </div>
+
+    <div class="myApp_page" id="myApp_accountPage" style="display:none;">
+  
+  <div class="myApp_accountHeader">
+    <button class="myApp_btn" id="myApp_closeAccBtn">◀</button>
+    <span id="myApp_accTitle"></span>
+  </div>
+
+  <button class="myApp_btn primary myApp_floatingVoucherBtn" id="myApp_addVoucherBtn">➕</button>
+  <div class="myApp_voucherList" id="myApp_voucherList"></div>
+
+</div>
+  
+<div class="myApp_footerBar" id="myApp_footerBar" style="display:none;">
+  <span> له: <b id="myApp_totalFor">0</b> ر.ي</span>
+  <span> عليه: <b id="myApp_totalAgainst">0</b> ر.ي</span>
+</div>
+    <!-- مودال إضافة الحساب -->
+    <div class="myApp_modal" id="myApp_accModal">
+      <div class="myApp_modalContent">
+        <h3>إضافة حساب</h3>
+        <input id="myApp_accName" placeholder="اسم الحساب" style="width:100%; padding:8px; margin:1px 0;" />
+        <input id="myApp_accNumber" placeholder="رقم / ملاحظة" style="width:100%; padding:8px; margin:6px 0;" />
+        <div style="display:flex; gap:6px;">
+          <button class="myApp_btn primary" id="myApp_saveAccBtn">حفظ</button>
+          <button class="myApp_btn" id="myApp_cancelAccBtn">إلغاء</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- مودال إنشاء السند -->
+    <div class="myApp_modal" id="myApp_voucherModal">
+  <div class="myApp_modalContent">
+    <h3>إنشاء سند</h3>
+    <input id="myApp_vAmount" type="number" placeholder="المبلغ" style="width:100%; padding:8px; margin:6px 0;" />
+    
+    <!-- بدل النص الحر، قائمة اختيار -->
+    <select id="myApp_vType" style="width:100%; padding:8px; margin:6px 0;">
+      <option value="له">له</option>
+      <option value="عليه">عليه</option>
+    </select>
+
+    <input id="myApp_vNote" placeholder="ملاحظة (اختياري)" style="width:100%; padding:8px; margin:6px 0;" />
+    <div style="display:flex; gap:6px;">
+      <button class="myApp_btn primary" id="myApp_saveVoucherBtn">حفظ</button>
+      <button class="myApp_btn" id="myApp_cancelVoucherBtn">إلغاء</button>
+    </div>
+  </div>
+</div>
+    </div>
+
+    <!-- مودال إعدادات الشعار -->
+    <div class="myApp_modal" id="myApp_settingsModal">
+      <div class="myApp_modalContent">
+        <h3></h3>
+        <input id="myApp_logoEN" placeholder="الاسم الإنجليزي" style="width:100%; padding:8px; margin:3px 0;" />
+        <input id="myApp_logoAR" placeholder="الاسم العربي" style="width:100%; padding:8px; margin:3px 0;" />
+        <input id="myApp_logoAddress" placeholder="العنوان" style="width:100%; padding:8px; margin:3px 0;" />
+        <input id="myApp_logoPhone" placeholder="الهاتف" style="width:100%; padding:8px; margin:3px 0;" />
+        <div style="display:flex; gap:6px; margin-top:6px;">
+          <button class="myApp_btn primary" id="myApp_saveSettingsBtn">حفظ</button>
+          <button class="myApp_btn" id="myApp_cancelSettingsBtn">إلغاء</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="myApp_hiddenHolder" id="myApp_hiddenHolder"></div>
+  `;
+
+  // ====== JS ======
+  const App = (function(shadowRoot){
+    let accounts = JSON.parse(localStorage.getItem('myApp_accounts')||'[]');
+    let currentAccountId = null;
+    let logoSettings = JSON.parse(localStorage.getItem('myApp_logoSettings')||'{}');
+
+    const saveData = ()=> localStorage.setItem('myApp_accounts', JSON.stringify(accounts));
+    const saveLogoSettings = ()=> localStorage.setItem('myApp_logoSettings', JSON.stringify(logoSettings));
+
+    const showModal=id=>shadowRoot.getElementById(id).style.display='flex';
+    const hideModal=id=>shadowRoot.getElementById(id).style.display='none';
+    const showPage=(pageId)=>{
+      shadowRoot.querySelectorAll('.myApp_page').forEach(p=>p.style.display='none');
+      shadowRoot.getElementById(pageId).style.display='block';
+    };
+
+    const renderAccounts=()=>{
+      const cont=shadowRoot.getElementById('myApp_accountsContainer');
+      cont.innerHTML='';
+      accounts.forEach(acc=>{
+        const count = acc.vouchers.length;
+        const total = acc.vouchers.reduce((s,v)=> s+v.amount,0);
+        const el=document.createElement('div');
+        el.className='myApp_card';
+        el.innerHTML=`
+          <div>${acc.name} — ${acc.number||''} <span style="color:red;font-weight:bold;">(${count} س)</span> <span style="color:blue;font-weight:bold;margin-right:1px;">[${total}]</span>
+          <div style="display:flex; gap:4px; margin-top:4px;">
+            <button class="myApp_btn primary" data-id="${acc.id}" data-action="open">فتح</button>
+        <button class="myApp_btn danger" data-id="${acc.id}" data-action="delete">حذف</button>
+          </div>`;
+        cont.appendChild(el);
+      });
+    };
+
+    
+      const openAccount = id => {
+  currentAccountId = id;
+  const acc = accounts.find(a => a.id === id);
+  if(!acc) return;
+
+  // 🔸 إخفاء الهيدر الأزرق
+  shadowRoot.querySelector('.myApp_header')
+    .classList.add('myApp_hideHeader');
+
+  showPage("myApp_accountPage");
+  shadowRoot.getElementById("myApp_accTitle")
+    .innerText = acc.name + (acc.number ? " — " + acc.number : "");
+
+  shadowRoot.getElementById("myApp_footerBar").style.display = "flex";
+  renderVouchers();
+};
+    
+      const closeAccount = () => {
+  currentAccountId = null;
+
+  // 🔸 إرجاع الهيدر الأزرق
+  shadowRoot.querySelector('.myApp_header')
+    .classList.remove('myApp_hideHeader');
+
+  showPage("myApp_homePage");
+  shadowRoot.getElementById("myApp_footerBar").style.display = "none";
+  renderAccounts();
+};
+    const createAccount=()=>{
+      const name=shadowRoot.getElementById('myApp_accName').value.trim();
+      const number=shadowRoot.getElementById('myApp_accNumber').value.trim();
+      if(!name) return alert('أدخل اسم الحساب');
+      const acc={id:Date.now(), name, number, vouchers:[]};
+      accounts.push(acc); saveData();
+      renderAccounts();
+      shadowRoot.getElementById('myApp_accName').value='';
+      shadowRoot.getElementById('myApp_accNumber').value='';
+      hideModal('myApp_accModal');
+    };
+
+    const addVoucher=()=>{
+      const amount=shadowRoot.getElementById('myApp_vAmount').value.trim();
+      const type=shadowRoot.getElementById('myApp_vType').value.trim()||'عليه';
+      const note=shadowRoot.getElementById('myApp_vNote').value.trim();
+      if(!amount || isNaN(Number(amount))) return alert('أدخل مبلغ صالح');
+      const acc=accounts.find(a=>a.id===currentAccountId); if(!acc) return;
+      const v={id:Date.now(), amount:Number(amount), type, note};
+      acc.vouchers.unshift(v); saveData();
+      hideModal('myApp_voucherModal');
+      shadowRoot.getElementById('myApp_vAmount').value='';
+      shadowRoot.getElementById('myApp_vType').value='';
+      shadowRoot.getElementById('myApp_vNote').value='';
+      renderVouchers();
+    };
+
+    const renderVouchers=()=>{
+      const acc=accounts.find(a=>a.id===currentAccountId); 
+      const list=shadowRoot.getElementById('myApp_voucherList'); list.innerHTML='';
+      if(!acc) return;
+      acc.vouchers.forEach(v=>{
+        const item=document.createElement('div'); item.className='myApp_voucherItem';
+        item.innerHTML=`<div>${v.type} — ${v.amount} — ${v.note||''}
+                        <div style="display:flex; gap:4px;">
+                          <button class="myApp_btn primary" data-id="${v.id}" data-action="download">تحميل</button>
+                          <button class="myApp_btn" data-id="${v.id}" data-action="deleteVoucher">حذف</button>
+                        </div>`;
+        list.appendChild(item);
+      });
+        
+        // 🔹 حساب الإجماليات
+let totalFor = 0;
+let totalAgainst = 0;
+
+acc.vouchers.forEach(v => {
+  if (v.type.includes("له")) totalFor += v.amount;
+  else totalAgainst += v.amount;
+});
+
+shadowRoot.getElementById("myApp_totalFor").innerText = totalFor;
+shadowRoot.getElementById("myApp_totalAgainst").innerText = totalAgainst;
+    };
+
+    // دوال السند مع شعار مخصص
+    // 🔹 دالة تحويل الرقم إلى نص بالعربية
+function numberToWords(num) {
+  if (num === 0) return "صفر";
+
+  const ones = ["", "واحد", "اثنان", "ثلاثة", "أربعة", "خمسة", "ستة", "سبعة", "ثمانية", "تسعة"];
+  const tens = ["", "عشرة", "عشرون", "ثلاثون", "أربعون", "خمسون", "ستون", "سبعون", "ثمانون", "تسعون"];
+  const teens = ["عشرة", "أحد عشر", "اثنا عشر", "ثلاثة عشر", "أربعة عشر", "خمسة عشر", "ستة عشر", "سبعة عشر", "ثمانية عشر", "تسعة عشر"];
+  const hundreds = ["", "مائة", "مائتان", "ثلاثمائة", "أربعمائة", "خمسمائة", "ستمائة", "سبعمائة", "ثمانمائة", "تسعمائة"];
+
+  function convert_hundreds(n) {
+    let words = [];
+    let h = Math.floor(n / 100);
+    let t = Math.floor((n % 100) / 10);
+    let o = n % 10;
+
+    if (h > 0) words.push(hundreds[h]);
+
+    if (n % 100 > 0) {
+      if (n % 100 < 10) {
+        words.push(ones[o]);
+      } else if (n % 100 < 20) {
+        words.push(teens[n % 100 - 10]);
+      } else {
+        if (o > 0) {
+          words.push(ones[o] + " و " + tens[t]);
+        } else {
+          words.push(tens[t]);
+        }
+      }
+    }
+
+    return words.join(" و ");
+  }
+
+  let parts = [];
+
+  if (num >= 1000000) {
+    const millions = Math.floor(num / 1000000);
+    if (millions === 1) parts.push("مليون");
+    else if (millions === 2) parts.push("مليونان");
+    else if (millions <= 10) parts.push(convert_hundreds(millions) + " ملايين");
+    else parts.push(convert_hundreds(millions) + " مليون");
+    num %= 1000000;
+  }
+
+  if (num >= 1000) {
+    const thousands = Math.floor(num / 1000);
+    if (thousands === 1) parts.push("ألف");
+    else if (thousands === 2) parts.push("ألفان");
+    else if (thousands <= 10) parts.push(convert_hundreds(thousands) + " آلاف");
+    else parts.push(convert_hundreds(thousands) + " ألف");
+    num %= 1000;
+  }
+
+  if (num > 0) {
+    parts.push(convert_hundreds(num));
+  }
+
+  return parts.join(" و ").trim();
+}
+
+// 🔹 ترقيم السندات (مرتب بأصفار)
+function getNextVoucherNumber() {
+  let last = parseInt(localStorage.getItem("lastVoucherNumber") || "0");
+  last++;
+  localStorage.setItem("lastVoucherNumber", last);
+  return String(last).padStart(4, "0"); // مثال: 0001
+}
+
+// 🔹 إنشاء السند
+const createHiddenVoucherElement = (acc, v) => {
+  const dv = document.createElement('div');
+  dv.className = 'myApp_designedVoucher';
+  const voucherNumber = getNextVoucherNumber();
+  const amountText = numberToWords(v.amount) + " ريال فقط لا غير";
+  const today = new Date();
+  dv.innerHTML = `
+    <div style="display:flex;justify-content:space-between;font-size:14px;margin-bottom:5px;">
+      <div>
+        <b>${logoSettings.logoEN||'Smart AlCathr'}</b><br>
+        ${logoSettings.address||'YEMEN \'A'}<br>
+        ${logoSettings.phone||'+967 713482908'}
+      </div>
+      <div style="text-align:right;">
+        <b>${logoSettings.logoAR||'الكاشر الذكي برو'}</b><br>
+        ${logoSettings.address||'الجمهورية اليمنية -'}<br>
+        ${logoSettings.phone||'+967 713482908'}
+      </div>
+    </div>
+    <h2 style="text-align:center;margin:5px 0;">إشعار دائن</h2>
+    <div style="border:1px solid #000;padding:4px;text-align:center;font-size:13px;margin-bottom:8px;">
+    
+      هذا المستند صادر من تطبيق الكاشر الذكي 
+    </div>
+    <div style="text-align:center;font-size:14px;margin-bottom:8px;">
+      التاريخ : ${today.toLocaleDateString('ar-EG')}
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 2fr 1fr;border:1px solid #000;text-align:center;font-size:15px;margin-bottom:10px;">
+      <div style="border:1px solid #000;padding:6px;">
+        رقم السند<br><span style="color:red;font-weight:bold;">${voucherNumber}</span>
+      </div>
+      <div style="border:1px solid #000;padding:6px;">إشعار دائن</div>
+      <div style="border:1px solid #000;padding:6px;color:red;font-weight:bold;">${v.amount} ر.ي</div>
+    </div>
+    <div style="font-size:15px;margin:12px 0;">
+    <div style="border:1px solid #000;padding:4px;text-align:center;font-size:13px;margin-bottom:8px;">
+    
+      نود اشعاركم اننا قيدنا الى حسابكم  حسب التفاصيل التاليه
+      <p>الأخ / ${acc.name} المحترم</p>
+      <p>عليكم مبلغ / ${amountText}</p>
+      <p>وذلك مقابل / ${v.note || "-"}</p>
+    </div>
+    <div style="display:flex;justify-content:space-between;text-align:center;margin-top:40px;font-size:14px;">
+      <div style="flex:1;border-top:1px solid #000;padding-top:5px;">المحاسب</div>
+      <div style="flex:1;border-top:1px solid #000;padding-top:5px;">المستلم</div>
+      <div style="flex:1;border-top:1px solid #000;padding-top:5px;">الختم/المدير</div>
+    </div>
+    <div style="text-align:left;font-size:12px;color:#333;margin-top:25px;">
+      ${today.toLocaleString('sv-SE')}
+    </div>
+  `;
+  return dv;
+};
+
+    const downloadDesignedVoucher=async(vId)=>{
+      const acc=accounts.find(a=>a.id===currentAccountId); if(!acc) return;
+      const v=acc.vouchers.find(x=>x.id===vId); if(!v) return;
+      const holder=shadowRoot.getElementById('myApp_hiddenHolder'); holder.innerHTML='';
+      const dv=createHiddenVoucherElement(acc,v); holder.appendChild(dv);
+      try{
+        await new Promise(r=>setTimeout(r,80));
+        const canvas=await html2canvas(dv,{scale:2, useCORS:true, backgroundColor:null});
+        const a=document.createElement('a'); a.href=canvas.toDataURL('image/png'); a.download=`سند_${acc.name}_${v.id}.png`; a.click();
+      }catch(e){console.error(e); alert('حدث خطأ');}finally{holder.innerHTML='';}
+    };
+
+    // ===== أحداث الأزرار =====
+    shadowRoot.querySelector('.myApp_fab').addEventListener('click', ()=>showModal('myApp_accModal'));
+    shadowRoot.getElementById('myApp_saveAccBtn').addEventListener('click', createAccount);
+    shadowRoot.getElementById('myApp_cancelAccBtn').addEventListener('click', ()=>hideModal('myApp_accModal'));
+    shadowRoot.getElementById('myApp_closeAccBtn').addEventListener('click', closeAccount);
+    shadowRoot.getElementById('myApp_addVoucherBtn').addEventListener('click', ()=>showModal('myApp_voucherModal'));
+    shadowRoot.getElementById('myApp_saveVoucherBtn').addEventListener('click', addVoucher);
+    shadowRoot.getElementById('myApp_cancelVoucherBtn').addEventListener('click', ()=>hideModal('myApp_voucherModal'));
+
+    // إعدادات الشعار
+    shadowRoot.getElementById('myApp_settingsBtn').addEventListener('click', ()=>{
+      shadowRoot.getElementById('myApp_logoEN').value = logoSettings.logoEN||'';
+      shadowRoot.getElementById('myApp_logoAR').value = logoSettings.logoAR||'';
+      shadowRoot.getElementById('myApp_logoAddress').value = logoSettings.address||'';
+      shadowRoot.getElementById('myApp_logoPhone').value = logoSettings.phone||'';
+      showModal('myApp_settingsModal');
+    });
+    shadowRoot.getElementById('myApp_saveSettingsBtn').addEventListener('click', ()=>{
+      logoSettings.logoEN = shadowRoot.getElementById('myApp_logoEN').value.trim()||'Smart AlCathr Pro';
+      logoSettings.logoAR = shadowRoot.getElementById('myApp_logoAR').value.trim()||'الكاشر الذكي برو';
+      logoSettings.address = shadowRoot.getElementById('myApp_logoAddress').value.trim()||'YEMEN \'A';
+      logoSettings.phone = shadowRoot.getElementById('myApp_logoPhone').value.trim()||'+967 713482908';
+      saveLogoSettings();
+      hideModal('myApp_settingsModal');
+    });
+    shadowRoot.getElementById('myApp_cancelSettingsBtn').addEventListener('click', ()=>hideModal('myApp_settingsModal'));
+
+    // أزرار قائمة الحسابات والسندات
+    shadowRoot.addEventListener('click', (e)=>{
+      const btn = e.target;
+      if(!btn.dataset) return;
+      const id = Number(btn.dataset.id);
+      switch(btn.dataset.action){
+        case 'open': openAccount(id); break;
+        case 'delete': 
+          if(confirm('حذف الحساب؟')) {
+            accounts = accounts.filter(a=>a.id!==id);
+            saveData();
+            if(currentAccountId===id) currentAccountId=null;
+            renderAccounts();
+          }
+          break;
+        case 'deleteVoucher':
+          if(confirm('حذف السند؟')){
+            const acc = accounts.find(a=>a.id===currentAccountId); if(!acc) return;
+            acc.vouchers = acc.vouchers.filter(v=>v.id!==id);
+            saveData();
+            renderVouchers();
+          }
+          break;
+        case 'download':
+          downloadDesignedVoucher(id); break;
+      }
+    });
+
+    window.addEventListener('popstate', (event)=>{
+      if(currentAccountId){
+        closeAccount();
+        history.pushState(null,'','');
+      }
+    });
+
+    showPage('myApp_homePage');
+    renderAccounts();
+
+    return { showModal, hideModal, openAccount, closeAccount, addVoucher };
+  })(shadow);
+
+})();
+</script>
+   
+        
+    <script>
+        function toggleLangMenu() {
+            const menu = document.getElementById('langMenu');
+            menu.style.display = (menu.style.display === 'block') ? 'none' : 'block';
+        }
+
+        function setLanguage(lang) {
+            alert('تغيير اللغة إلى: ' + (lang === 'ar' ? 'العربية' : 'الإنجليزية'));
+        }
+
+        function searchInvoice() {
+            const query = prompt("أدخل اسم الفاتورة للبحث:");
+            if(query) alert("عزيزي المستخدم مرحبا بك في تطبيق المحاسب الذكي قم بحفض الفواتير لعرضها هنا: " + query);
+        }
+
+        function changeThemeColor(color) {
+            document.body.style.backgroundColor = color;
+        }
+
+        function openPage(id) {
+            // إخفمحجن
+            document.getElementById('mainPage').style.display = 'none';
+
+            // إظمخم
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(p => p.classList.remove('show'));
+            document.getElementById(id).classList.add('show');
+
+            ممم
+            document.getElementById('langMenu').style.display = 'none';
+        }
+
+        function closePage(id) {
+            // طحلوف
+            document.getElementById(id).classList.remove('show');
+            // خحم
+            document.getElementById('mainPage').style.display = 'block';
+        }
+    
+    </script>
+    <script>
+    function toggleLangMenu() {
+        const menu = document.getElementById('langMenu');
+        menu.style.display = (menu.style.display === 'block') ? 'none' : 'block';
+    }
+
+    function setLanguage(lang) {
+        alert('تغيير اللغة إلى: ' + (lang === 'ar' ? 'العربية' : 'الإنجليزية'));
+    }
+
+    function searchInvoice() {
+        const query = prompt("أدخل اسم الصندوق للبحث:");
+        if (query) alert("عزيزي المستخدم لم يتم توفر ميزة الصناديق في هذا الاصدار  : " + query);
+    }
+
+    function changeThemeColor(color) {
+        document.body.style.backgroundColor = color;
+    }
+
+    function openPage(id) {
+        // كلك
+        document.getElementById('mainPage').style.display = 'none';
+
+        // إخفشار
+        document.querySelector('header').style.display = 'none';
+
+        // إظرافيل
+        const pages = document.querySelectorAll('.page');
+        pages.forEach(p => p.classList.remove('show'));
+        document.getElementById(id).classList.add('show');
+
+        // إنخمم
+        document.getElementById('langMenu').style.display = 'none';
+    }
+
+    function closePage(id) {
+        // إ9كطم مححنط خنخ 
+        document.getElementById(id).classList.remove('show');
+
+        // إمثمث صممص صخصصمص حثحصخ
+        document.getElementById('mainPage').style.display = 'block';
+
+        // حح0090ح2929ص93حح0
+        document.querySelector('header').style.display = 'flex';
+    }
+
+    function toggleInvoiceForm() {
+        const container = document.getElementById('invoiceFormContainer');
+        container.style.display = container.style.display === 'none' ? 'block' : 'none';
+    }
+</script>
+<script>
+    const translations = {
+        en: {
+            title: "Accountant X Plus",
+            invoice: "New Invoice",
+            transfer: "A new case",
+            currency: "Coins",
+            bond: "New Bond",
+            clients: "Add Request",
+            suppliers: "Suppliers",
+            employees: "Employees",
+            debts: "Debts",
+            expenses: "Expenses",
+            others: "the box",
+            measure: "Measurement & Sizes",
+            newMeasure: "New Size",
+            back: "Back",
+            welcome: "Welcome to Smart Accountant. Save invoices to view them here:",
+            colorPick: "Choose color:",
+            customerService: "Customer Service WhatsApp",
+        },
+        ar: {
+            title: "المحاسب إكس بلاس",
+            invoice: "فاتورة جديدة",
+            transfer: "حوالة جديدة",
+            currency: "صرف عملاة",
+            bond: "سند جديد",
+            clients: "عرظ سعر",
+            suppliers: "طلبيه",
+            employees: "الموظفين",
+            debts: "الديون",
+            expenses: "الصرفيات",
+            others: "الصناديق",
+            measure: "تمتير ومقاسات",
+            newMeasure: "مقاس جديد",
+            back: "رجوع",
+            welcome: "عزيزي المستخدم مرحبا بك في تطبيق الكاشر  الذكي قم بحفظ الفواتير لعرضها هنا:",
+            colorPick: "اختيار اللون:",
+            customerService: "خدمة العملاء واتساب"
+        }
+    };
+
+    function setLanguage(lang) {
+        localStorage.setItem("language", lang);
+        const t = translations[lang];
+
+        // 
+        document.documentElement.lang = lang;
+        document.documentElement.dir = (lang === 'ar') ? 'rtl' : 'ltr';
+
+        // ت
+        document.querySelector("header h1").textContent = t.title;
+        document.title = t.title;
+
+        // ت
+        const buttons = document.querySelectorAll(".controls button");
+        buttons[0].textContent = t.invoice;
+        buttons[1].textContent = t.transfer;
+        buttons[2].textContent = t.currency;
+        buttons[3].textContent = t.bond;
+
+        // ت
+        const cards = document.querySelectorAll(".grid .card div");
+        cards[0].textContent = t.clients;
+        cards[1].textContent = t.suppliers;
+        cards[2].textContent = t.employees;
+        cards[3].textContent = t.debts;
+        cards[4].textContent = t.expenses;
+        cards[5].textContent = t.others;
+        cards[6].textContent = t.measure;
+        cards[7].textContent = t.newMeasure;
+
+        // ت
+        const backButtons = document.querySelectorAll(".back-button");
+        backButtons.forEach(btn => btn.textContent = t.back);
+
+        // ت
+        document.querySelector(".language-menu label").innerHTML = `${t.colorPick} <input type="color" onchange="changeThemeColor(this.value)" />`;
+
+        // ت
+        document.querySelector(".language-menu .contact").innerHTML = `${t.customerService}: <a href="https://wa.me/+967713482908" target="_blank">713482908</a>`;
+    }
+
+    // ا
+    window.onload = function () {
+        const savedLang = localStorage.getItem("language") || "ar";
+        setLanguage(savedLang);
+    }
+</script>
+<script>
+  let currentPageId = null;
+
+  function openPage(id) {
+      document.getElementById('mainPage').style.display = 'none';
+      document.querySelector('header').style.display = 'none';
+      document.getElementById('langMenu').style.display = 'none';
+
+      const pages = document.querySelectorAll('.page');
+      pages.forEach(p => p.classList.remove('show'));
+
+      document.getElementById(id).classList.add('show');
+
+      // ح
+      currentPageId = id;
+
+      // إ
+      history.pushState({ pageId: id }, "", "");
+  }
+
+  function closePage(id) {
+      document.getElementById(id).classList.remove('show');
+      document.getElementById('mainPage').style.display = 'block';
+      document.querySelector('header').style.display = 'flex';
+
+      currentPageId = null;
+  }
+
+  // عند ضغط زر الرجوع في الهاتف
+  window.addEventListener('popstate', function (event) {
+      if (currentPageId) {
+          closePage(currentPageId);
+          // لا تضيف حالة جديدة هنا، فقط ترجع للواجهة
+      } else {
+          // لا يوجد صفحة داخلية حالياً، يرجع للتاريخ السابق بشكل طبيعي
+          // في بعض الأجهزة قد يغلق التطبيق (خاصة في WebView)
+      }
+  });
+
+  // لمنع الرجوع الأول من الخروج الفوري
+  window.addEventListener('load', function () {
+      history.replaceState({ pageId: null }, "", "");
+  });
+   
+</script>
+</body>
+</html>
+
+
+
+
+
+
+<script>
+/* ===== مدد الترخيص ===== */
+const DURATIONS = {
+  "W": 7*24*60*60,        // أسبوع
+  "M": 30*24*60*60,       // شهر
+  "Y": 365*24*60*60       // سنة
+};
+
+/* ===== مفاتيح صالحة (مثال) ===== */
+const VALID_KEYS = [
+  "EXP-W-1280",
+  "EXP-M-5678",
+  "EXP-Y-9999"
+];
+
+/* ===== تحقق محلي ===== */
+function checkLicense(){
+  let lic = localStorage.getItem("license");
+  if(!lic) return;
+
+  lic = JSON.parse(lic);
+  let now = Math.floor(Date.now()/1000);
+
+  if(now > lic.end){
+    localStorage.removeItem("license");
+    return;
+  }
+
+  showApp(lic);
+}
+
+checkLicense();
+
+/* ===== تفعيل ===== */
+function activate(){
+  let k = key.value.trim();
+
+  if(!VALID_KEYS.includes(k)){
+    msg.innerText = "❌ مفتاح غير صالح";
+    return;
+  }
+
+  // استخراج نوع المفتاح
+  let type = k.split("-")[1]; // W / M / Y
+  let duration = DURATIONS[type];
+
+  let now = Math.floor(Date.now()/1000);
+  let lic = {
+    key: k,
+    type: type,
+    start: now,
+    end: now + duration
+  };
+
+  localStorage.setItem("license", JSON.stringify(lic));
+  showApp(lic);
+}
+
+/* ===== عرض التطبيق ===== */
+function showApp(lic){
+  document.getElementById("activate").style.display="none";
+  document.getElementById("app").classList.remove("hidden");
+
+  let days = Math.ceil((lic.end - Math.floor(Date.now()/1000))/86400);
+  let typeName = lic.type==="W"?"أسبوعي":lic.type==="M"?"شهري":"سنوي";
+
+  console.log(`مرخص (${typeName}) — متبقي ${days} يوم`);
+}
+</script>
